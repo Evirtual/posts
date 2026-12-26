@@ -12,6 +12,7 @@
 // so a page that says "616 of 700" was checked, not hoped.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const data = JSON.parse(fs.readFileSync('content/posts.json', 'utf8'));
@@ -171,8 +172,9 @@ const dayLabel = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {
 
 // The search and sort in the middle of the home page's header, as on Articles; a post's own page has none.
 const FINDER = `<div class="finder" role="search" hidden>
+    <svg class="find-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input type="search" id="find" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
-    <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+    <button type="button" id="sort" class="sort-switch" data-sort="new" aria-label="Order: newest first. Click for oldest first." title="Newest first"><svg class="si si-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></svg><svg class="si si-old" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/></svg></button>
   </div>`;
 
 // --- the home page: a card per post, as on Articles -----------------------------------------
@@ -340,3 +342,18 @@ POSTS.forEach((p, i) => {
 
 const counts = POSTS.map((p) => `${p.id}/ (${themeOf(p)} theme): ` + ORDER.map((k) => `${PLATFORMS[k].name} ${p.text[k].length}/${PLATFORMS[k].limit}`).join(', '));
 console.log(`Built index.html and ${POSTS.length} post pages, styled with ${fs.existsSync(articlesAssets) ? 'the Articles assets, freshly copied' : 'the committed copy of the Articles assets'}\n  ` + counts.join('\n  '));
+
+// --- fresh assets: every page asks for site.css and site.js by a hash of their contents, so a
+// browser holding an older copy (GitHub Pages lets it keep one for 10 minutes) fetches the new one
+// the moment it changes, instead of showing a new page with the old script.
+{
+  const ROOT = '.';
+  const hashOf = (f) => createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets', f))).digest('hex').slice(0, 10);
+  const v = { 'site.css': hashOf('site.css'), 'site.js': hashOf('site.js') };
+  const pages = [path.join(ROOT, 'index.html'), ...fs.readdirSync(ROOT, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => path.join(ROOT, d.name, 'index.html'))].filter((p) => fs.existsSync(p));
+  for (const p of pages) {
+    const html = fs.readFileSync(p, 'utf8');
+    const out = html.replace(/(assets\/(site\.(?:css|js)))(\?v=[a-f0-9]+)?"/g, (_, url, f) => `${url}?v=${v[f]}"`);
+    if (out !== html) fs.writeFileSync(p, out);
+  }
+}

@@ -315,9 +315,11 @@ pickable('.flow', 'data-g', '[data-g]', (c, k) => c.querySelectorAll('.fl-legend
   const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const noun = list.closest('main')?.querySelector('h1')?.textContent.trim().toLowerCase() || 'items';
   let saved = 'new'; try { saved = localStorage.getItem('home-sort') || 'new'; } catch {}
-  sort.value = saved === 'old' ? 'old' : 'new';
+  const label = { new: ['Newest first', 'Order: newest first. Click for oldest first.'], old: ['Oldest first', 'Order: oldest first. Click for newest first.'] };
+  const setSort = (v) => { sort.dataset.sort = v; sort.title = label[v][0]; sort.setAttribute('aria-label', label[v][1]); };
+  setSort(saved === 'old' ? 'old' : 'new');
   const order = () => {
-    const dir = sort.value === 'old' ? 1 : -1;
+    const dir = sort.dataset.sort === 'old' ? 1 : -1;
     const by = (a, b) => (a.dataset.added || '').localeCompare(b.dataset.added || '') * dir || (+a.dataset.order - +b.dataset.order);
     for (const c of [...cards].sort(by)) list.appendChild(c);
   };
@@ -336,7 +338,7 @@ pickable('.flow', 'data-g', '[data-g]', (c, k) => c.querySelectorAll('.fl-legend
   };
   order();
   input.addEventListener('input', apply);
-  sort.addEventListener('change', () => { try { localStorage.setItem('home-sort', sort.value); } catch {} order(); });
+  sort.addEventListener('click', () => { setSort(sort.dataset.sort === 'old' ? 'new' : 'old'); try { localStorage.setItem('home-sort', sort.dataset.sort); } catch {} order(); });
   // "/" jumps to the search, as on most sites with one; not while typing somewhere else
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); input.focus(); }
