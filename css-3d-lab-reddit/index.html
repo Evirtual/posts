@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-page="css-3d-lab">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When my CSS experiment became an AI experiment — Posts</title>
+<meta name="description" content="I posted a CSS experiment; about 20,000 views later the real experiment was the thread about how it was made.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://posts.edgarasneverdauskas.com/css-3d-lab-reddit/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://posts.edgarasneverdauskas.com/css-3d-lab-reddit/">
+<meta property="og:site_name" content="Posts — Edgaras Neverdauskas">
+<meta property="og:title" content="When my CSS experiment became an AI experiment">
+<meta property="og:description" content="I posted a CSS experiment; about 20,000 views later the real experiment was the thread about how it was made.">
+<meta property="og:image" content="https://posts.edgarasneverdauskas.com/images/css-3d-lab-reddit.png">
+<meta property="og:image:alt" content="Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content.">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When my CSS experiment became an AI experiment">
+<meta name="twitter:description" content="I posted a CSS experiment; about 20,000 views later the real experiment was the thread about how it was made.">
+<meta name="twitter:image" content="https://posts.edgarasneverdauskas.com/images/css-3d-lab-reddit.png">
+<meta name="twitter:image:alt" content="Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content.">
+<script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="../images/cover-all-projects.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
+<a class="skip" href="#story">Skip to the post</a>
+<header class="site-head">
+  <nav aria-label="Site"><a class="home" href="../"><span aria-hidden="true">←</span> All posts</a></nav>
+  
+  <div class="head-end"><button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button><a class="head-link" href="https://articles.edgarasneverdauskas.com/">Articles</a><button type="button" class="theme-switch" data-theme-cycle hidden aria-label="Colour theme: following the system. Click for light." title="Colour theme: following the system. Click for light.">
+      <svg class="ti ti-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <svg class="ti ti-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+    </button></div>
+</header>
+<main class="layout" id="main">
+  <aside class="kit" id="kit-aside" aria-label="Share kit">
+    <details class="kit-box" id="kit" open>
+      <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the post for each platform, and its pictures</span></span></summary>
+      <div class="kit-body">
+        <section aria-labelledby="kit-post">
+          <h2 id="kit-post">Post</h2>
+          <div class="btn-grid">
+            <button type="button" class="btn primary" data-copy="story-title">Copy title</button>
+            <button type="button" class="btn wide" data-copy="story-dek">Copy summary</button>
+          </div>
+          <p class="kit-note">The title is for Ko-fi, the one platform here with a title field. Upload the pictures in the order they are numbered.</p>
+        </section>
+        <section aria-labelledby="kit-share">
+          <h2 id="kit-share">Platforms (4)</h2>
+        <div class="share">
+          <div class="share-head">
+            <h3>Ko-fi</h3>
+            <button type="button" class="chip" data-copy="share-kofi" aria-label="Copy Ko-fi post">Copy</button>
+          </div>
+          <p class="share-meta">468 of 700 characters · Measured: Ko-fi's Description box stops at 700</p>
+          <pre id="share-kofi" tabindex="0">I shared CSS 3D Lab on Reddit expecting a talk about CSS. About 20,000 views later, people were arguing about whether I'd made anything at all, since I said openly that Claude wrote the code.
+
+Some liked it, some hated it, a few dug through my code history like detectives. Then the moderators took the post down, which turned out to be the least interesting part.
+
+The story: articles.edgarasneverdauskas.com/css-3d-lab-reddit
+Try it: css3dlab.edgarasneverdauskas.com</pre>
+        </div>
+        <div class="share">
+          <div class="share-head">
+            <h3>Facebook</h3>
+            <button type="button" class="chip" data-copy="share-facebook" aria-label="Copy Facebook post">Copy</button>
+          </div>
+          <p class="share-meta">671 of 63,206 characters · Facebook's post limit</p>
+          <pre id="share-facebook" tabindex="0">I shared my little 3D-with-CSS project on Reddit, expecting people to talk about CSS. They ended up arguing about whether I'd made anything at all 🤖
+
+I built CSS 3D Lab together with an AI assistant, Claude, and said so openly. About 20,000 people saw the post. Some liked it, some hated it, some made jokes, and a few went digging through my code history and articles like detectives.
+
+The big question in the comments: if the AI wrote the code, who made it?
+
+Then the moderators took the post down. I don't know why, and honestly that turned out to be the least interesting part.
+
+Wrote the whole thing up 👇
+https://articles.edgarasneverdauskas.com/css-3d-lab-reddit/</pre>
+        </div>
+        <div class="share">
+          <div class="share-head">
+            <h3>Instagram</h3>
+            <button type="button" class="chip" data-copy="share-instagram" aria-label="Copy Instagram post">Copy</button>
+          </div>
+          <p class="share-meta">680 of 2,200 characters · Instagram's caption limit; links in captions are not clickable</p>
+          <pre id="share-instagram" tabindex="0">I shared my little 3D-with-CSS project on Reddit, expecting people to talk about CSS. They ended up arguing about whether I'd made anything at all 🤖
+
+I built CSS 3D Lab together with an AI assistant, Claude, and said so openly. About 20,000 people saw the post. Some liked it, some hated it, some made jokes, and a few went digging through my code history and articles like detectives.
+
+The big question in the comments: if the AI wrote the code, who made it?
+
+Then the moderators took the post down. I don't know why, and honestly that turned out to be the least interesting part.
+
+Wrote the whole thing up
+
+Link in bio: CSS 3D Lab: the thread.
+
+#reddit #ai #css #webdev #claude</pre>
+        </div>
+        <div class="share">
+          <div class="share-head">
+            <h3>LinkedIn</h3>
+            <button type="button" class="chip" data-copy="share-linkedin" aria-label="Copy LinkedIn post">Copy</button>
+          </div>
+          <p class="share-meta">1,573 of 3,000 characters · LinkedIn's post limit</p>
+          <pre id="share-linkedin" tabindex="0">I posted CSS 3D Lab to r/css expecting a conversation about CSS. Around 20,000 views later, the conversation was about something else: what counts as making something.
+
+CSS 3D Lab is a free gallery of more than a hundred 3D models made with CSS. I built it with Claude, and I've never hidden that. The Git history lists Claude as co-author.
+
+Within a few comments we weren't talking about transforms or perspective anymore.
+→ "What on earth is the point of this?"
+→ If Claude wrote the code, did I make anything, or learn anything?
+→ People opened the repository, quoted the first commit, and read the articles about how it was built.
+→ Then came the methodology questions: which models, how many tokens, what it cost, what I learned, and whether someone could reproduce it.
+
+Some of those are good questions. They just weren't the ones I set out to answer.
+
+Underneath it, r/css was already debating AI. In a poll, 46% of votes wanted no AI-assisted content and 35% wanted a line between "AI slop" and meaningful AI-assisted work. My post didn't land in a neutral room.
+
+In the end the post reached about 19,600 views, 65 upvotes, 91 shares and 31 comments.
+
+What I took from it: if someone thinks my experiment was badly designed, that sounds like a good experiment too. Trying ideas keeps getting cheaper. They can build theirs.
+
+I set out to learn something about CSS and AI. I ended up learning something about people too.
+
+Where do you draw the line? If AI writes the code, did you make it?
+
+The full story: https://articles.edgarasneverdauskas.com/css-3d-lab-reddit/</pre>
+        </div>
+        </section>
+        <section aria-labelledby="kit-images">
+          <h2 id="kit-images">Pictures (1)</h2>
+          <ul class="img-list">
+        <li class="img-row">
+          <img src="../images/css-3d-lab-reddit.png" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open cover full size">
+          <p class="img-name">1. Cover<span>css-3d-lab-reddit.png</span></p>
+          <div class="img-more">
+            <div class="fig-tools">
+              <button type="button" class="chip" data-copy="k-alt-css-3d-lab-reddit-0" aria-label="Copy alt text, cover">Copy alt</button>
+              <a class="chip" href="../images/css-3d-lab-reddit.png" download aria-label="Download image, cover (css-3d-lab-reddit.png)">Download</a>
+            </div>
+            <details class="alt"><summary>Alt text</summary>
+              <p class="lbl">Alt text · 458 characters</p><p id="k-alt-css-3d-lab-reddit-0">Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content.</p>
+            </details>
+          </div>
+        </li>
+          </ul>
+        </section>
+      </div>
+    </details>
+  </aside>
+  <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    <header class="story-head">
+      <p class="kicker">Post 23 · CSS 3D Lab · one Reddit post</p>
+      <h1 id="story-title">When my CSS experiment became an AI experiment</h1>
+      <p class="dek" id="story-dek">I posted a CSS experiment; about 20,000 views later the real experiment was the thread about how it was made.</p>
+      <p class="byline"><span>Edgaras Neverdauskas</span><span>1 picture</span><span>4 platforms</span></p>
+      <nav class="also" aria-label="This post's project">
+        <p><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </nav>
+    </header>
+    <figure class="fig fig-cover" id="fig-css-3d-lab-reddit-0">
+  <div class="frame"><img src="../images/css-3d-lab-reddit.png" alt="Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content." decoding="async" tabindex="0" role="button" aria-label="Open this picture" fetchpriority="high"></div>
+  <figcaption>
+    <p class="cap">1. Cover</p>
+    <div class="fig-tools">
+      <button type="button" class="chip" data-copy="alt-css-3d-lab-reddit-0" aria-label="Copy alt text, cover">Copy alt</button>
+      <a class="chip" href="../images/css-3d-lab-reddit.png" download aria-label="Download image, cover (css-3d-lab-reddit.png)">Download</a>
+    </div>
+    <details class="alt"><summary>Alt text <span>· 458 characters</span></summary><p id="alt-css-3d-lab-reddit-0">Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content.</p></details>
+  </figcaption>
+</figure>
+    <div class="prose" id="article-body">
+      <p>I posted CSS 3D Lab to r/css expecting a conversation about CSS. Around 20,000 views later, the conversation was about something else: what counts as making something.</p>
+      <p>CSS 3D Lab is a free gallery of more than a hundred 3D models made with CSS. I built it with Claude, and I've never hidden that. The Git history lists Claude as co-author.</p>
+      <p>Within a few comments we weren't talking about transforms or perspective anymore.<br>→ "What on earth is the point of this?"<br>→ If Claude wrote the code, did I make anything, or learn anything?<br>→ People opened the repository, quoted the first commit, and read the articles about how it was built.<br>→ Then came the methodology questions: which models, how many tokens, what it cost, what I learned, and whether someone could reproduce it.</p>
+      <p>Some of those are good questions. They just weren't the ones I set out to answer.</p>
+      <p>Underneath it, r/css was already debating AI. In a poll, 46% of votes wanted no AI-assisted content and 35% wanted a line between "AI slop" and meaningful AI-assisted work. My post didn't land in a neutral room.</p>
+      <p>In the end the post reached about 19,600 views, 65 upvotes, 91 shares and 31 comments.</p>
+      <p>What I took from it: if someone thinks my experiment was badly designed, that sounds like a good experiment too. Trying ideas keeps getting cheaper. They can build theirs.</p>
+      <p>I set out to learn something about CSS and AI. I ended up learning something about people too.</p>
+      <p>Where do you draw the line? If AI writes the code, did you make it?</p>
+      <p>The full story: <a href="https://articles.edgarasneverdauskas.com/css-3d-lab-reddit/" rel="noopener">articles.edgarasneverdauskas.com/css-3d-lab-reddit/</a></p>
+    </div>
+    
+    <footer class="story-foot">
+      <p class="also-end"><span><a href="../">All posts</a></span><span><a href="../intro/">What I'm building, and what a coffee pays for</a></span><span><a href="../css-3d-lab/">CSS 3D Lab: 168 3D models, no WebGL</a></span><span><a href="../jarvis/">JARVIS: a console that talks back, with real numbers</a></span><span><a href="../arcade-week/">Seven games in a week, built with Claude Code</a></span><span><a href="../arcade-chime-rush-40/">Chime Rush 40</a></span><span><a href="../arcade-nightcap/">Nightcap</a></span><span><a href="../arcade-velvet-river/">Velvet River</a></span><span><a href="../arcade-lucky-foil/">Lucky Foil</a></span><span><a href="../arcade-jade-lattice/">Jade Lattice</a></span><span><a href="../arcade-lilac-lantern/">Lilac Lantern</a></span><span><a href="../arcade-pebble-tide/">Pebble Tide</a></span><span><a href="../timeline/">The AI race: who shipped what, and when</a></span><span><a href="../agi-watch/">AGI Watch: are we getting there?</a></span><span><a href="../ampuno/">Ampuno: 28 minutes to build, eight weeks to draw the cars</a></span><span><a href="../bitcoin-analytics/">Bitcoin Analytics: an hour to start, months to trust</a></span><span><a href="../social-blockchain-network/">Social Blockchain Network: refactor, don't rebuild</a></span><span><a href="../atunicorn/">@unicorn: an old app, a new stack, and two AI tools</a></span><span><a href="../self-aware-writing/">A book that knows you're reading it</a></span><span><a href="../portfolio/">My portfolio, rebuilt to tell the truth</a></span><span><a href="../css-3d-lab-shapes/">Every solid in CSS is made of paper</a></span><span><a href="../css-3d-lab-ledger/">A green tick is a date, not a fact</a></span><span><a href="../css-3d-lab-export/">Ten free minutes a day</a></span></p>
+    </footer>
+  </article>
+</main>
+<footer class="site-foot">
+  <span>Edgaras Neverdauskas</span>
+  <span><a href="https://articles.edgarasneverdauskas.com/">Articles</a> · <a href="https://ko-fi.com/edgarasneverdauskas">Ko-fi</a> · <a href="https://github.com/Evirtual">GitHub</a></span>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

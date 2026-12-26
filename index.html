@@ -31,6 +31,10 @@
 <a class="skip" href="#main">Skip to the posts</a>
 <header class="site-head">
   <nav aria-label="Site"><a class="home" href="https://edgarasneverdauskas.com" aria-label="Edgaras Neverdauskas — the portfolio"><svg class="mark" viewBox="0 0 38 24" aria-hidden="true" focusable="false"><text x="0" y="19.3" font-family="var(--f-ui), ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="21" fill="currentColor">EN</text><rect x="30.1" y="12.8" width="6.5" height="6.5" rx="1.2" fill="var(--accent)"/></svg></a></nav>
+  <div class="finder" role="search" hidden>
+    <input type="search" id="find" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+    <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  </div>
   <div class="head-end"><a class="head-link" href="https://articles.edgarasneverdauskas.com/">Articles</a><button type="button" class="theme-switch" data-theme-cycle hidden aria-label="Colour theme: following the system. Click for light." title="Colour theme: following the system. Click for light.">
       <svg class="ti ti-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
       <svg class="ti ti-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -39,130 +43,263 @@
 </header>
 <main id="main" class="index">
   <header class="index-head">
-    <p class="kicker">11 posts · 4 platforms</p>
+    <p class="kicker">23 posts · 4 platforms</p>
     <h1>Posts</h1>
     <p class="dek">Copy-ready posts for Ko-fi, Facebook, Instagram and LinkedIn, with the pictures to go with them.</p>
   </header>
+  <p class="find-status" id="find-status" role="status" aria-live="polite" hidden></p>
   <div class="cards">
-    <article class="card" data-accent="index">
-      <div class="frame"><img src="images/cover-all-projects.png" alt="Small, honest tools. Free and open source. A grid of six project images: CSS 3D Lab, JARVIS, Timeline, Bitcoin Analytics, Beyond and Edgaras Neverdauskas, Product Engineer." loading="lazy" decoding="async"></div>
-      <div class="card-body">
-        <p class="kicker">Intro · pin this one</p>
-        <h2><a class="card-link" href="intro/">What I'm building, and what a coffee pays for</a></h2>
-        <p class="sub">Every project in one post: what is live, where to find it, and what a coffee pays for.</p>
-        <p class="meta">7 pictures · 4 platforms</p>
-        <p class="links"><a href="intro/">Open the post <span aria-hidden="true">→</span></a></p>
-        <p class="elsewhere"><span class="also-label">Project</span><a href="https://edgarasneverdauskas.com" rel="noopener">edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card" data-accent="css-3d-lab">
-      <div class="frame"><img src="images/css-3d-lab.jpg" alt="CSS 3D Lab: 3D on the web, no WebGL required." loading="lazy" decoding="async"></div>
-      <div class="card-body">
-        <p class="kicker">CSS 3D Lab · 168 models</p>
-        <h2><a class="card-link" href="css-3d-lab/">CSS 3D Lab: 168 3D models, no WebGL</a></h2>
-        <p class="sub">168 3D models in pure CSS, how each one works, and code you can paste anywhere.</p>
-        <p class="meta">1 picture · 4 platforms</p>
-        <p class="links"><a href="css-3d-lab/">Open the post <span aria-hidden="true">→</span></a></p>
-        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card" data-accent="jarvis">
-      <div class="frame"><img src="images/jarvis.jpg" alt="J.A.R.V.I.S., a console that talks back." loading="lazy" decoding="async"></div>
-      <div class="card-body">
-        <p class="kicker">JARVIS · measured, not simulated</p>
-        <h2><a class="card-link" href="jarvis/">JARVIS: a console that talks back, with real numbers</a></h2>
-        <p class="sub">A console that talks back, where every number on screen is measured, not simulated.</p>
-        <p class="meta">1 picture · 4 platforms</p>
-        <p class="links"><a href="jarvis/">Open the post <span aria-hidden="true">→</span></a></p>
-        <p class="elsewhere"><span class="also-label">Project</span><a href="https://jarvis.edgarasneverdauskas.com" rel="noopener">jarvis.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
-      </div>
-    </article>
-    <article class="card" data-accent="index">
-      <div class="frame"><img src="images/arcade-week.png" alt="Dark cover with the title Seven ordinary games in a week and four phone screens from the games." loading="lazy" decoding="async"></div>
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="3">
+      <div class="frame"><img src="images/arcade-week.png" alt="Dark cover with the title Seven games in a week and four phone screens from the games." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · one week, seven games</p>
         <h2><a class="card-link" href="arcade-week/">Seven games in a week, built with Claude Code</a></h2>
         <p class="sub">Seven free browser games built in one week by Claude Code while I directed and played, and the numbers behind it.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-week/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://arcade.edgarasneverdauskas.com" rel="noopener">arcade.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="4">
       <div class="frame"><img src="images/arcade-chime-rush-40.png" alt="Cover in Chime Rush 40's colours: the title Chime Rush 40, the line &quot;The first of seven games built in a week, from one screenshot of a slot machine.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Slot · 40 lines</p>
         <h2><a class="card-link" href="arcade-chime-rush-40/">Chime Rush 40</a></h2>
         <p class="sub">The first of seven games built in a week, from one screenshot of a slot machine.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-chime-rush-40/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://chimerush40.edgarasneverdauskas.com" rel="noopener">chimerush40.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="5">
       <div class="frame"><img src="images/arcade-nightcap.png" alt="Cover in Nightcap's colours: the title Nightcap, the line &quot;Blackjack with a robot dealer and a moon meter, from a one-line message.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Blackjack</p>
         <h2><a class="card-link" href="arcade-nightcap/">Nightcap</a></h2>
         <p class="sub">Blackjack with a robot dealer and a moon meter, from a one-line message.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-nightcap/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://nightcap.edgarasneverdauskas.com" rel="noopener">nightcap.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="6">
       <div class="frame"><img src="images/arcade-velvet-river.png" alt="Cover in Velvet River's colours: the title Velvet River, the line &quot;No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Poker</p>
         <h2><a class="card-link" href="arcade-velvet-river/">Velvet River</a></h2>
         <p class="sub">No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-velvet-river/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://velvetriver.edgarasneverdauskas.com" rel="noopener">velvetriver.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="7">
       <div class="frame"><img src="images/arcade-lucky-foil.png" alt="Cover in Lucky Foil's colours: the title Lucky Foil, the line &quot;Six scratch tickets, each with its exact prizes and odds printed.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Scratch tickets</p>
         <h2><a class="card-link" href="arcade-lucky-foil/">Lucky Foil</a></h2>
         <p class="sub">Six scratch tickets, each with its exact prizes and odds printed.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-lucky-foil/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://luckyfoil.edgarasneverdauskas.com" rel="noopener">luckyfoil.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="8">
       <div class="frame"><img src="images/arcade-jade-lattice.png" alt="Cover in Jade Lattice's colours: the title Jade Lattice, the line &quot;A Sudoku from a three-word message, graded by how a person would solve it.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Sudoku</p>
         <h2><a class="card-link" href="arcade-jade-lattice/">Jade Lattice</a></h2>
         <p class="sub">A Sudoku from a three-word message, graded by how a person would solve it.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-jade-lattice/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://jadelattice.edgarasneverdauskas.com" rel="noopener">jadelattice.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="9">
       <div class="frame"><img src="images/arcade-lilac-lantern.png" alt="Cover in Lilac Lantern's colours: the title Lilac Lantern, the line &quot;An escape game played by lantern light, built three times.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Escape game</p>
         <h2><a class="card-link" href="arcade-lilac-lantern/">Lilac Lantern</a></h2>
         <p class="sub">An escape game played by lantern light, built three times.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-lilac-lantern/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://lilaclantern.edgarasneverdauskas.com" rel="noopener">lilaclantern.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
-    <article class="card" data-accent="index">
+    <article class="card" data-accent="index" data-added="2026-12-26" data-order="10">
       <div class="frame"><img src="images/arcade-pebble-tide.png" alt="Cover in Pebble Tide's colours: the title Pebble Tide, the line &quot;A match-three in a tide pool, with bosses and a gate to space.&quot; and three phone screens from the game." loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">Arcade · Match-three</p>
         <h2><a class="card-link" href="arcade-pebble-tide/">Pebble Tide</a></h2>
         <p class="sub">A match-three in a tide pool, with bosses and a gate to space.</p>
-        <p class="meta">1 picture · 4 platforms</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-12-26" title="When its article was added to Articles">26 Dec 2026</time></p>
         <p class="links"><a href="arcade-pebble-tide/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="https://pebbletide.edgarasneverdauskas.com" rel="noopener">pebbletide.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-10-19" data-order="0">
+      <div class="frame"><img src="images/cover-all-projects.png" alt="Small, honest tools. Free and open source. A grid of six project images: CSS 3D Lab, JARVIS, Timeline, Bitcoin Analytics, Beyond and Edgaras Neverdauskas, Product Engineer." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Intro · pin this one</p>
+        <h2><a class="card-link" href="intro/">What I'm building, and what a coffee pays for</a></h2>
+        <p class="sub">Every project in one post: what is live, where to find it, and what a coffee pays for.</p>
+        <p class="meta">7 pictures · 4 platforms · <time datetime="2026-10-19" title="When it was added here">19 Oct 2026</time></p>
+        <p class="links"><a href="intro/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://edgarasneverdauskas.com" rel="noopener">edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="css-3d-lab" data-added="2026-10-08" data-order="19">
+      <div class="frame"><img src="images/css-3d-lab-shapes.png" alt="Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · Shapes &amp; solids, the title “Every solid in CSS is made of paper” and the line “30 shapes, and the tricks that keep flat elements from vanishing edge-on.” On the right, four tiles: a gold coin turned almost edge-on, a puzzle cube mid-twist, a torus built from blue and teal circles, and two meshing gears, violet and teal." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">CSS 3D Lab · shapes &amp; solids</p>
+        <h2><a class="card-link" href="css-3d-lab-shapes/">Every solid in CSS is made of paper</a></h2>
+        <p class="sub">Every solid in CSS is made of paper: the tricks behind a coin, a puzzle cube, a donut and gears.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-10-08" title="When its article was added to Articles">8 Oct 2026</time></p>
+        <p class="links"><a href="css-3d-lab-shapes/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com/groups/shapes/" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="css-3d-lab" data-added="2026-10-08" data-order="21">
+      <div class="frame"><img src="images/css-3d-lab-export.png" alt="Dark cover. On the left, the CSS 3D Lab cube, the label CSS 3D Lab · The export, the title “Ten free minutes a day” and the line “How far they go: making 3D exports work on Cloudflare’s free tier.” On the right, a card titled The same ten minutes, one free day, with two bars. Before: three wide pink blocks fill the bar, about 3 pictures a day at about 3 minutes each. After: about a hundred thin teal slices fill it, 100+ pictures a day at 2–6 seconds each. Underneath: $0, by design." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">CSS 3D Lab · ten free minutes a day</p>
+        <h2><a class="card-link" href="css-3d-lab-export/">Ten free minutes a day</a></h2>
+        <p class="sub">Saving 3D models as pictures and videos on ten free minutes a day, and a rule: it must stop, not bill.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-10-08" title="When its article was added to Articles">8 Oct 2026</time></p>
+        <p class="links"><a href="css-3d-lab-export/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="css-3d-lab" data-added="2026-10-02" data-order="22">
+      <div class="frame"><img src="images/css-3d-lab-reddit.png" alt="Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">CSS 3D Lab · one Reddit post</p>
+        <h2><a class="card-link" href="css-3d-lab-reddit/">When my CSS experiment became an AI experiment</a></h2>
+        <p class="sub">I posted a CSS experiment; about 20,000 views later the real experiment was the thread about how it was made.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-10-02" title="When its article was added to Articles">2 Oct 2026</time></p>
+        <p class="links"><a href="css-3d-lab-reddit/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="11">
+      <div class="frame"><img src="images/timeline.png" alt="Near-black cover with faint quarter lines. On the left, the Timeline mark, four coloured bars against one axis, and the title &quot;Who shipped what, and when&quot;, above the line &quot;The AI race on one axis, built with Claude and counted from the logs.&quot; On the right, a screenshot of the live site: the heading &quot;The AI race&quot;, the switch to AGI Watch, and the race grid: eight organisations as rows, each quarter a column of event cards from 2024 into 2025, such as GPT-4o, Claude 3.5 Sonnet and GPT-5." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Timeline · the AI race</p>
+        <h2><a class="card-link" href="timeline/">The AI race: who shipped what, and when</a></h2>
+        <p class="sub">The big AI companies on one shared calendar: who shipped what, and when.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="timeline/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://timeline.edgarasneverdauskas.com" rel="noopener">timeline.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="12">
+      <div class="frame"><img src="images/agi-watch.png" alt="Near-black cover. On the left, the Timeline mark, four coloured bars against one axis, above the title &quot;AGI Watch: are we getting there?&quot; and the line &quot;Seventy-six years of a field promising the same destination, built with Claude and checked with Codex.&quot; On the right, a screenshot of the live page: the AGI Watch heading, three elapsed-time counters, a bar chart of entries per half-decade from 1950 that rises at the right edge, and OpenAI's five-level ladder with a marker." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Timeline · AGI Watch</p>
+        <h2><a class="card-link" href="agi-watch/">AGI Watch: are we getting there?</a></h2>
+        <p class="sub">Seventy-six years of the same promise: twenty moments from 1950 to now, with their sources.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="agi-watch/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://timeline.edgarasneverdauskas.com/agi-watch/" rel="noopener">timeline.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="13">
+      <div class="frame"><img src="images/ampuno.png" alt="Near-black cover. On the left, the Ampuno logo, a teal lightning bolt, and the title &quot;28 minutes to build, eight weeks to draw the cars&quot;, above the line &quot;Find and compare 231 electric cars. Built with Codex and Claude, counted from the logs.&quot; On the right, a screenshot of the live ampuno.com homepage: the headline &quot;Find and compare the electric car that fits you.&quot;, a search field, and a white illustrated car with the day's featured model." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Ampuno · electric cars</p>
+        <h2><a class="card-link" href="ampuno/">Ampuno: 28 minutes to build, eight weeks to draw the cars</a></h2>
+        <p class="sub">Find and compare 231 electric cars, with nothing guessed to fill a missing number.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="ampuno/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://ampuno.com" rel="noopener">ampuno.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="14">
+      <div class="frame"><img src="images/bitcoin-analytics.png" alt="Near-black cover. On the left, the orange Bitcoin mark and the title &quot;An hour to start, months to trust&quot;, above the line &quot;Bitcoin Analytics, built with Codex and Claude, counted from the logs.&quot; On the right, a screenshot of the live dashboard with no wallet connected: the asset tabs, a market mood gauge, price, momentum and return cards, and the Bitcoin price and volume charts for one week." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Bitcoin Analytics · dashboard</p>
+        <h2><a class="card-link" href="bitcoin-analytics/">Bitcoin Analytics: an hour to start, months to trust</a></h2>
+        <p class="sub">A free Bitcoin dashboard: an hour to start, months to trust.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="bitcoin-analytics/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://bitcoin.edgarasneverdauskas.com" rel="noopener">bitcoin.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="15">
+      <div class="frame"><img src="images/social-blockchain-network.png" alt="Dark navy cover. On the left, the Social Blockchain Network mark, two linked nodes in blue and teal, and the title &quot;Refactor, don't rebuild&quot;, above the line &quot;A social network on three testnets, and 39 pull requests in two days with Claude.&quot; On the right, a screenshot of the live feed with no wallet connected: the header with a Connect button, cards explaining that posts are NFTs, the three supported testnets, and the first posts." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Social Blockchain Network · testnets</p>
+        <h2><a class="card-link" href="social-blockchain-network/">Social Blockchain Network: refactor, don't rebuild</a></h2>
+        <p class="sub">A social network where every post is an NFT: refactor, don't rebuild.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="social-blockchain-network/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://social.edgarasneverdauskas.com" rel="noopener">social.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="16">
+      <div class="frame"><img src="images/atunicorn.png" alt="Light grey cover with soft rainbow glows in the corners. On the left, the @unicorn logo, a white unicorn leaping over a rainbow, and the title &quot;An old app, a new stack&quot;, above the line &quot;@unicorn since 2021, rebuilt in 2026 with Codex and Claude.&quot; On the right, a screenshot of the live About page: the unicorn avatar, the line &quot;A place to express your uniqueness&quot;, and &quot;Developed using Next.js, React, TypeScript, Tailwind, Firebase&quot;." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">@unicorn · since 2021</p>
+        <h2><a class="card-link" href="atunicorn/">@unicorn: an old app, a new stack, and two AI tools</a></h2>
+        <p class="sub">An old picture-sharing app, a new stack, and two AI tools.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="atunicorn/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://atunicorn.io" rel="noopener">atunicorn.io<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-27" data-order="18">
+      <div class="frame"><img src="images/portfolio.png" alt="Dark wide cover. On the left, the EN. logo with its teal square, the kicker &quot;edgarasneverdauskas.com · the story&quot;, and the title &quot;My portfolio, rebuilt to tell the truth&quot; above the line &quot;A 2021 photo site became a portfolio and a CV generated from the same facts. 55 commits, 52 of them by Claude, counted from the logs.&quot; On the right, a screenshot of the live home page in its dark theme: the name Edgaras Neverdauskas, the title Product Engineer, three buttons, and the edge of a dotted globe." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">edgarasneverdauskas.com · the portfolio</p>
+        <h2><a class="card-link" href="portfolio/">My portfolio, rebuilt to tell the truth</a></h2>
+        <p class="sub">My portfolio, rebuilt to tell the truth: one evening to build, five weeks to make every line true.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-27" title="When its article was added to Articles">27 Sept 2026</time></p>
+        <p class="links"><a href="portfolio/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://edgarasneverdauskas.com" rel="noopener">edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="css-3d-lab" data-added="2026-09-25" data-order="1">
+      <div class="frame"><img src="images/css-3d-lab.jpg" alt="CSS 3D Lab: 3D on the web, no WebGL required." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">CSS 3D Lab · 168 models</p>
+        <h2><a class="card-link" href="css-3d-lab/">CSS 3D Lab: 168 3D models, no WebGL</a></h2>
+        <p class="sub">168 3D models in pure CSS, how each one works, and code you can paste anywhere.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-25" title="When its article was added to Articles">25 Sept 2026</time></p>
+        <p class="links"><a href="css-3d-lab/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="jarvis" data-added="2026-09-25" data-order="2">
+      <div class="frame"><img src="images/jarvis.jpg" alt="J.A.R.V.I.S., a console that talks back." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">JARVIS · measured, not simulated</p>
+        <h2><a class="card-link" href="jarvis/">JARVIS: a console that talks back, with real numbers</a></h2>
+        <p class="sub">A console that talks back, where every number on screen is measured, not simulated.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-25" title="When its article was added to Articles">25 Sept 2026</time></p>
+        <p class="links"><a href="jarvis/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://jarvis.edgarasneverdauskas.com" rel="noopener">jarvis.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-25" data-order="17">
+      <div class="frame"><img src="images/self-aware-writing.png" alt="Dark cover. On the left, the book-and-eye logo and the title &quot;A book that knows you're reading it&quot;, above the line &quot;ChatGPT, Codex and Claude, counted from the logs.&quot; On the right, a screenshot of selfawarewriting.com: a sidebar lists Chapters One to Four, with Chapter Five locked, beside the opening page of Chapter One, &quot;You Are Here&quot;." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">Self-Aware Writing · a living book</p>
+        <h2><a class="card-link" href="self-aware-writing/">A book that knows you're reading it</a></h2>
+        <p class="sub">A book that knows you're reading it, started from a phone.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-25" title="When its article was added to Articles">25 Sept 2026</time></p>
+        <p class="links"><a href="self-aware-writing/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://selfawarewriting.com" rel="noopener">selfawarewriting.com<span aria-hidden="true"> ↗</span></a></p>
+      </div>
+    </article>
+    <article class="card" data-accent="index" data-added="2026-09-25" data-order="20">
+      <div class="frame"><img src="images/css-3d-lab-ledger.png" alt="Dark cover with a dotted grid. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the Ledger, and the title “Every 3D model checked before it goes public”, above the line “Eleven automated checks, then my own eyes.” On the right, a screenshot of the ledger: a synthwave strip counting each check across the 143 models, and below it the list of models, each with its row of ticks and its status, Approved or To check." loading="lazy" decoding="async"></div>
+      <div class="card-body">
+        <p class="kicker">CSS 3D Lab · the Ledger</p>
+        <h2><a class="card-link" href="css-3d-lab-ledger/">A green tick is a date, not a fact</a></h2>
+        <p class="sub">A green tick is a date, not a fact: the page that checks every model, and the times it was wrong.</p>
+        <p class="meta">1 picture · 4 platforms · <time datetime="2026-09-25" title="When its article was added to Articles">25 Sept 2026</time></p>
+        <p class="links"><a href="css-3d-lab-ledger/">Open the post <span aria-hidden="true">→</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="https://css3dlab.edgarasneverdauskas.com" rel="noopener">css3dlab.edgarasneverdauskas.com<span aria-hidden="true"> ↗</span></a></p>
       </div>
     </article>
   </div>

@@ -299,3 +299,47 @@ pickable('.flow', 'data-g', '[data-g]', (c, k) => c.querySelectorAll('.fl-legend
     if ('ResizeObserver' in window) new ResizeObserver(set).observe(head); else addEventListener('resize', set);
   }
 }
+
+/* The home pages' search and sort. Every word typed must appear somewhere on a card (title,
+   summary, kicker, project); the count says how many show and how many are hidden, with one click
+   to see them all again. The order is by the date each card was added, newest first by default. */
+(() => {
+  const finder = document.querySelector('.finder');
+  const list = document.querySelector('.cards');
+  if (!finder || !list) return;
+  finder.hidden = false;
+  const input = finder.querySelector('#find'); const sort = finder.querySelector('#sort');
+  const status = document.getElementById('find-status');
+  const cards = [...list.children].filter((c) => c.matches('.card'));
+  const text = new Map(cards.map((c) => [c, c.textContent.toLowerCase().replace(/\s+/g, ' ')]));
+  const fold = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const noun = list.closest('main')?.querySelector('h1')?.textContent.trim().toLowerCase() || 'items';
+  let saved = 'new'; try { saved = localStorage.getItem('home-sort') || 'new'; } catch {}
+  sort.value = saved === 'old' ? 'old' : 'new';
+  const order = () => {
+    const dir = sort.value === 'old' ? 1 : -1;
+    const by = (a, b) => (a.dataset.added || '').localeCompare(b.dataset.added || '') * dir || (+a.dataset.order - +b.dataset.order);
+    for (const c of [...cards].sort(by)) list.appendChild(c);
+  };
+  const apply = () => {
+    const words = fold(input.value).split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const c of cards) { const hit = words.every((w) => fold(text.get(c)).includes(w)); c.hidden = !hit; shown += hit; }
+    if (!words.length) { status.hidden = true; status.textContent = ''; return; }
+    status.hidden = false;
+    status.textContent = shown
+      ? `Showing ${shown} of ${cards.length} ${noun} for “${input.value.trim()}”. ${cards.length - shown} hidden.`
+      : `No ${noun} match “${input.value.trim()}”. All ${cards.length} are hidden.`;
+    const clear = document.createElement('button'); clear.type = 'button'; clear.textContent = `Show all ${cards.length}`;
+    clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+    status.append(' ', clear);
+  };
+  order();
+  input.addEventListener('input', apply);
+  sort.addEventListener('change', () => { try { localStorage.setItem('home-sort', sort.value); } catch {} order(); });
+  // "/" jumps to the search, as on most sites with one; not while typing somewhere else
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); input.focus(); }
+    if (e.key === 'Escape' && document.activeElement === input && input.value) { input.value = ''; apply(); }
+  });
+})();

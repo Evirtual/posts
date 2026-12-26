@@ -12,6 +12,7 @@
 // so a page that says "616 of 700" was checked, not hoped.
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const data = JSON.parse(fs.readFileSync('content/posts.json', 'utf8'));
 const PLATFORMS = data.platforms;
@@ -132,6 +133,7 @@ ${fonts ? `<link rel="preconnect" href="https://fonts.googleapis.com">\n<link re
 ${main.includes('id="kit-aside"') ? KIT_STATE : ''}<a class="skip" href="#${skip.id}">${esc(skip.label)}</a>
 <header class="site-head">
   <nav aria-label="Site">${homeNav}</nav>
+  ${main === indexMain ? FINDER : ''}
   ${main.includes('id="kit-aside"') ? headEnd.replace('<div class="head-end">', '<div class="head-end">' + KIT_SWITCH) : headEnd}
 </header>
 ${main}
@@ -145,16 +147,44 @@ ${main}
 `;
 }
 
+// --- when each post was added ------------------------------------------------------------------
+/* A post about an article takes the date that article was added to Articles, so both home pages
+   agree; any other post takes the commit that first added its own page here. A post not committed
+   yet is dated today, since this build adds it. The home page sorts by it, newest first. */
+function addedDates(repo, pattern) {
+  const out = {}; let day = '';
+  try {
+    const log = execFileSync('git', ['-C', repo, 'log', '--diff-filter=A', '--format=%cs', '--name-only', '--', pattern], { encoding: 'utf8' });
+    for (const line of log.split('\n')) {
+      if (/^\d{4}-\d{2}-\d{2}$/.test(line)) day = line;
+      else { const m = /([^/]+)\/index\.html$/.exec(line); if (m) out[m[1]] = day; } // the oldest commit comes last and wins
+    }
+  } catch { /* no git or no repo: today */ }
+  return out;
+}
+const ARTICLE_DATES = addedDates(path.join('..', 'articles'), 'docs/*/index.html');
+const OWN_DATES = addedDates('.', '*/index.html');
+const TODAY = new Date().toISOString().slice(0, 10);
+for (const [i, p] of POSTS.entries()) { p.added = ARTICLE_DATES[p.id] || OWN_DATES[p.id] || TODAY; p.order = i; }
+const BY_NEWEST = [...POSTS].sort((x, y) => (y.added > x.added) - (y.added < x.added) || x.order - y.order);
+const dayLabel = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+// The search and sort in the middle of the home page's header, as on Articles; a post's own page has none.
+const FINDER = `<div class="finder" role="search" hidden>
+    <input type="search" id="find" placeholder="Search posts" aria-label="Search posts" autocomplete="off" spellcheck="false">
+    <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+  </div>`;
+
 // --- the home page: a card per post, as on Articles -----------------------------------------
 function card(p) {
   const lead = p.images[0];
-  return `<article class="card" data-accent="${attr(themeOf(p))}">
+  return `<article class="card" data-accent="${attr(themeOf(p))}" data-added="${p.added}" data-order="${p.order}">
       <div class="frame"><img src="images/${attr(lead.file)}" alt="${attr(lead.alt)}" loading="lazy" decoding="async"></div>
       <div class="card-body">
         <p class="kicker">${esc(p.kicker)}</p>
         <h2><a class="card-link" href="${attr(p.id)}/">${esc(p.title)}</a></h2>
         <p class="sub">${esc(p.summary)}</p>
-        <p class="meta">${pictures(p)} · ${ORDER.length} platforms</p>
+        <p class="meta">${pictures(p)} · ${ORDER.length} platforms · <time datetime="${p.added}" title="${ARTICLE_DATES[p.id] ? 'When its article was added to Articles' : 'When it was added here'}">${dayLabel(p.added)}</time></p>
         <p class="links"><a href="${attr(p.id)}/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true"> ↗</span></a></p>
       </div>
@@ -167,8 +197,9 @@ const indexMain = `<main id="main" class="index">
     <h1>Posts</h1>
     <p class="dek">Copy-ready posts for ${platformNames}, with the pictures to go with them.</p>
   </header>
+  <p class="find-status" id="find-status" role="status" aria-live="polite" hidden></p>
   <div class="cards">
-    ${POSTS.map(card).join('\n    ')}
+    ${BY_NEWEST.map(card).join('\n    ')}
   </div>
 </main>`;
 
