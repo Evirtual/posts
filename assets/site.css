@@ -291,6 +291,8 @@ details.alt p.lbl { padding: 0; background: none; margin: 10px 0 -4px; font-size
 .prose { max-width: 68ch; }
 .prose > * + * { margin-top: 0; }
 .prose p { margin: 0 0 1.05em; }
+/* no single word left alone on the last line of a paragraph or list item */
+.prose p, .prose li, .prose figcaption { text-wrap: pretty; }
 .prose h2 {
   margin: 2.1em 0 0.6em; color: var(--strong); text-wrap: balance;
   font: var(--h2-weight) clamp(24px, 2.8vw, 30px) / 1.2 var(--f-display); letter-spacing: var(--h-track);
@@ -517,3 +519,210 @@ html.has-box { overflow: hidden; }
 .head-end { display: flex; align-items: center; gap: 16px; }
 .head-link { color: var(--muted); text-decoration: none; }
 .head-link:hover { color: var(--strong); text-decoration: underline; }
+
+/* tables inside a story (the arcade story's stats). Wide enough: a table. Narrow (a phone, or the
+   column beside the share kit): every row becomes a card, the first cell its title and the rest
+   label and value, so nothing scrolls sideways. */
+.table-wrap { container-type: inline-size; margin: 1.5em 0; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: .84em; line-height: 1.35; }
+.table-wrap th, .table-wrap td { padding: .45em .55em; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-wrap th { color: var(--strong); background: var(--surface2); font-weight: 700; line-height: 1.2; }
+.table-wrap .num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap td.num, .table-wrap .nw { white-space: nowrap; }
+.table-wrap td:first-child { color: var(--strong); }
+.table-wrap tr:last-child td { border-bottom: 0; }
+@container (max-width: 660px) {
+  .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; }
+  .table-wrap thead { display: none; }
+  .table-wrap tr { margin: 0 0 12px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .table-wrap td { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border: 0; text-align: right; }
+  .table-wrap td::before { content: attr(data-label); color: var(--muted); text-align: left; font-weight: 400; }
+  .table-wrap td:first-child { display: block; padding: 0 0 6px; margin-bottom: 4px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: 1.05em; text-align: left; }
+  .table-wrap td:first-child::before { content: none; }
+  .table-wrap td:empty { display: none; }
+  /* short values sit beside their label; a long one (a sentence) goes under it, full width */
+  .table-wrap td.nw, .table-wrap td.num { white-space: normal; }
+  .table-wrap td.nw::before, .table-wrap td.num::before { flex: 0 1 auto; }
+  .table-wrap td:not(:first-child):not(.nw):not(.num) { display: block; text-align: left; }
+  .table-wrap td:not(:first-child):not(.nw):not(.num)::before { display: block; font-size: .92em; margin-bottom: 1px; }
+}
+/* between a phone and a table's width, two cards side by side instead of one long stretched card */
+@container (min-width: 440px) and (max-width: 660px) {
+  .table-wrap tbody { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .table-wrap tr { margin: 0; }
+}
+/* a story whose pictures bring their own background (bareFigures): no frame padding around them */
+.fig-bare .frame { padding: 0; }
+
+/* --- version tabs: one story told several ways (build.mjs: versions) ------------------------ */
+.story:has(.vtabs) { container-type: inline-size; }
+.vtabs { position: sticky; top: 0; z-index: 5; margin: 0 0 8px; padding: 6px 0 0; background: var(--sheet-bg); border-bottom: 1px solid var(--line); }
+/* the sheet is see-through in some themes; a sticky bar over text has to be solid */
+.vtabs { background-color: var(--bg); box-shadow: 0 8px 16px -12px rgb(0 0 0 / .5); }
+.vtabs ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.vtabs a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px 10px; border-radius: var(--radius-ui) var(--radius-ui) 0 0; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; font: 600 13px/1.1 var(--f-ui); text-align: center; }
+.vtabs a:hover { color: var(--strong); background: var(--surface); }
+.vtabs a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.vtabs a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); background: var(--surface); }
+.vtabs svg { width: 24px; height: 24px; flex: none; }
+.vtabs small { display: none; font-weight: 400; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@container (min-width: 600px) { .vtabs a { flex-direction: row; justify-content: center; gap: 8px; font-size: 14px; } .vtabs a span { display: flex; flex-direction: column; align-items: flex-start; text-align: left; } }
+/* the tabs carry their names only: the small line under each was dropped, the open tab's kicker says it */
+.version[hidden] { display: none; }
+.version + .version { margin-top: 48px; }
+
+/* a picture of several things in a row (imageLinks): each part is a link */
+.frame.has-spots { position: relative; }
+.frame .spots { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 1.4% 1.4% 0; }
+.frame .spots a { border-radius: 10px; transition: background .15s, box-shadow .15s; }
+.frame .spots a:hover { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 2px var(--accent); }
+.frame .spots a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* --- game cards ([game] blocks): the game on a phone, a short guide, a link to play ---------- */
+.game { --c: var(--accent); container-type: inline-size; margin: 2em 0; padding: 22px; border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background: radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--c) 34%, var(--bg)) 0%, color-mix(in srgb, var(--c) 10%, var(--bg)) 55%, var(--bg) 100%);
+  display: grid; gap: 22px; grid-template-columns: 1fr; }
+.game-phone { position: relative; width: min(240px, 72%); margin: 0 auto; }
+.game-shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0; padding: 0; list-style: none; border-radius: 22px; border: 3px solid rgb(255 255 255 / .16); box-shadow: 0 18px 44px rgb(0 0 0 / .45); background: #000; }
+.game-shots::-webkit-scrollbar { display: none; }
+.prose .game-shots li, .game-shots li { flex: 0 0 100%; width: 100%; scroll-snap-align: start; margin: 0; padding: 0; list-style: none; }
+.prose .game-shots li::before, .prose .game-steps li::before { content: none; }
+.prose .game-steps li { margin: 0; padding: 0; }
+.game-shots img { display: block; width: 100%; height: auto; aspect-ratio: 750 / 1624; }
+.game-shots:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.game-nav { position: absolute; top: 50%; translate: 0 -50%; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .25); background: rgb(10 10 16 / .7); color: #fff; font: 700 22px/1 var(--f-ui); cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.game-nav.prev { left: -18px; } .game-nav.next { right: -18px; }
+.game-nav:disabled { opacity: .3; cursor: default; }
+.game-nav:focus-visible, .game-steps button:focus-visible, .game-play:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.game-side { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.game-kind { margin: 0; font: 700 12px/1.2 var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 65%, var(--strong)); }
+.prose .game-name { margin: 6px 0 14px; font: 800 clamp(26px, 6cqi, 40px)/1.05 var(--f-ui); color: var(--strong); letter-spacing: -.01em; }
+.game-steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 6px; }
+.game-steps li { margin: 0; }
+.game-steps button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; padding: 9px 12px; border-radius: var(--radius-ui); border: 1px solid transparent; background: rgb(255 255 255 / .04); color: var(--muted); font: 500 15px/1.35 var(--f-ui); cursor: pointer; }
+.game-steps button:hover { color: var(--strong); background: rgb(255 255 255 / .08); }
+.game-steps button[aria-current] { color: var(--strong); border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.game-steps .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--f-ui); background: rgb(255 255 255 / .1); color: var(--strong); }
+.game-steps button[aria-current] .n { background: var(--c); color: #111; }
+.prose a.game-play { align-self: flex-start; display: inline-flex; padding: 11px 18px; border-radius: 999px; background: var(--c); color: #111; font: 700 15px/1 var(--f-ui); text-decoration: none; }
+.prose a.game-play:hover { filter: brightness(1.1); }
+.game-host { margin: 8px 0 0; font: 400 13px/1.4 var(--f-ui); color: var(--muted); }
+@container (min-width: 520px) { .game { grid-template-columns: 230px 1fr; gap: 30px; padding: 26px 30px; } .game-phone { width: 230px; margin: 0; } }
+:root[data-theme="light"] .game-steps button, :root[data-theme="light"] .game-steps .n { background: rgb(0 0 0 / .05); }
+.prose .game-shots, .prose .game-steps { padding: 0; margin-left: 0; margin-right: 0; }
+.prose .game-about { margin: 0 0 14px; font: 400 16px/1.5 var(--f-ui); color: var(--text); }
+.game-host a { color: var(--strong); }
+.prose .game-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font: 600 15px/1.4 var(--f-ui); }
+.prose .game-links a { color: var(--strong); text-decoration-color: var(--c); text-underline-offset: 3px; }
+/* a game's own page: the tour is the page, so it gets a bigger phone, and the moments read as a timeline */
+@container (min-width: 520px) { .game[id$="-tour"] { grid-template-columns: 280px 1fr; } .game[id$="-tour"] .game-phone { width: 280px; } }
+.prose .game[id$="-tour"] ~ ul { list-style: none; padding: 0; margin: 1.2em 0 1.6em; border-left: 2px solid var(--line); }
+.prose .game[id$="-tour"] ~ ul > li { position: relative; margin: 0 0 1.1em; padding: 0 0 0 22px; }
+.prose .game[id$="-tour"] ~ ul > li::before { content: ''; position: absolute; left: -7px; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+.prose .game[id$="-tour"] ~ ul > li > strong:first-child { display: block; font: 700 12px/1.4 var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+/* [bars]: a chart you switch between measures */
+.bars { container-type: inline-size; margin: 2em 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--strong) 3%, transparent); }
+.bars-title { font: 700 18px/1.3 var(--f-ui); color: var(--strong); margin: 0 0 12px; }
+.bars-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.bars-tabs button { font: 600 13px/1 var(--f-ui); padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.bars-tabs button[aria-pressed="true"] { background: var(--strong); border-color: var(--strong); color: var(--bg); }
+.prose .bars-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 9px; }
+.prose .bars-list li { display: grid; grid-template-columns: minmax(7em, 34%) 1fr auto; align-items: center; gap: 10px; margin: 0; padding: 0; font: 500 14px/1.3 var(--f-ui); }
+.bar-name { color: var(--text); overflow-wrap: anywhere; }
+.bar-track { height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--strong) 7%, transparent); overflow: hidden; }
+.bar-fill { display: block; height: 100%; width: var(--w, 0%); border-radius: 7px; background: var(--c); transition: width .5s cubic-bezier(.2,.7,.2,1); }
+.bar-val { font: 700 14px/1 var(--f-ui); color: var(--strong); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+.bars-note { margin: 14px 0 0; font: 400 13px/1.5 var(--f-ui); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .bar-fill { transition: none; } }
+@container (max-width: 460px) { .prose .bars-list li { grid-template-columns: 1fr auto; } .bar-track { grid-column: 1 / -1; order: 3; } }
+
+/* --- the share kit, opened and closed from the header ------------------------------------------
+   Closed, it is gone entirely and the article sits in the middle. A page carried over from an older
+   build has no header button and no data-kit, so its kit still folds the old way. */
+.kit-switch { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 13px/1 var(--f-ui); cursor: pointer; }
+.kit-switch svg { width: 16px; height: 16px; }
+.kit-switch:hover { color: var(--strong); border-color: var(--muted); }
+.kit-switch[aria-expanded="true"] { color: var(--strong); background: color-mix(in srgb, var(--strong) 8%, transparent); }
+:root[data-kit="closed"] .kit { display: none; }
+:root[data-kit] .kit-box > summary { pointer-events: none; cursor: default; }
+:root[data-kit] .kit-box > summary::after { display: none; }
+@media (min-width: 1100px) {
+  :root[data-kit="closed"] .layout { grid-template-columns: minmax(0, 900px); justify-content: center; }
+}
+@media (max-width: 460px) { .kit-switch span { display: none; } .kit-switch { width: 34px; padding: 0; justify-content: center; } }
+
+/* --- interactive charts: [stages], [split], [flow] (and the shared frame [bars] uses) ---------- */
+.chart { container-type: inline-size; margin: 2em 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: color-mix(in srgb, var(--strong) 3%, transparent); }
+.chart-title { font: 700 18px/1.3 var(--f-ui); color: var(--strong); margin: 0 0 6px; }
+.chart-hint { margin: 0 0 14px; font: 400 13px/1.4 var(--f-ui); color: var(--muted); }
+.chart-note { margin: 16px 0 0; font: 400 13px/1.5 var(--f-ui); color: var(--muted); }
+.chart button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.chart button:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+
+.prose .st-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.prose .st-list > li { margin: 0; padding: 0; }
+.st-row { display: grid; gap: 6px; width: 100%; padding: 8px 10px !important; border-radius: 10px; }
+.st-row:hover, .st-row[aria-expanded="true"] { background: color-mix(in srgb, var(--strong) 6%, transparent) !important; }
+.st-head { display: flex; justify-content: space-between; gap: 10px; font: 700 15px/1.3 var(--f-ui); color: var(--strong); }
+.st-when { font-weight: 500; color: var(--muted); white-space: nowrap; }
+.st-track { position: relative; height: 14px; border-radius: 7px; background: color-mix(in srgb, var(--strong) 7%, transparent); }
+.st-bar { position: absolute; inset: 0 0 0 var(--at); border-radius: 7px; background: var(--c); }
+.st-row[aria-expanded="true"] .st-bar { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 35%, transparent); }
+.st-more { margin: 4px 10px 10px; padding: 10px 14px; border-left: 3px solid var(--c); font: 400 15px/1.5 var(--f-ui); }
+.st-more p { margin: 0 0 4px; }
+.st-axis { position: relative; height: 18px; margin: 8px 10px 0; font: 500 12px/1 var(--f-ui); color: var(--muted); }
+.st-axis span { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
+.st-axis span:first-child { transform: none; }
+@container (max-width: 480px) { .st-axis span:nth-child(even) { display: none; } }
+
+.sp-bar { display: flex; height: 54px; border-radius: 12px; overflow: hidden; margin: 10px 0 16px; gap: 2px; }
+.sp-seg { min-width: 22px; background: var(--c) !important; display: grid !important; place-items: center; color: #111 !important; font: 700 15px/1 var(--f-ui) !important; transition: filter .2s; }
+.split.has-pick .sp-seg:not(.is-on) { filter: saturate(.25) brightness(.6); }
+.sp-seg span { overflow: hidden; white-space: nowrap; text-overflow: clip; padding: 0 6px; }
+.prose .sp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.prose .sp-list > li { margin: 0; padding: 0; }
+.sp-item { display: grid !important; grid-template-columns: 3.4em 1fr; gap: 12px; align-items: center; width: 100%; padding: 6px !important; border-radius: 12px; }
+.sp-item:hover, .sp-item[aria-pressed="true"] { background: color-mix(in srgb, var(--strong) 6%, transparent) !important; }
+.sp-n { display: grid; place-items: center; height: 2.6em; border-radius: 10px; background: var(--c); color: #111; font: 700 18px/1 var(--f-ui); }
+.sp-l { font: 500 16px/1.35 var(--f-ui); color: var(--strong); }
+.prose .sp-d { margin: 2px 6px 6px calc(3.4em + 18px); font: 400 14.5px/1.5 var(--f-ui); color: var(--text); }
+
+.fl-step { position: relative; margin: 0 0 26px; }
+.fl-step:not(:last-of-type)::after { content: ''; position: absolute; left: 50%; bottom: -21px; width: 2px; height: 16px; background: var(--line); }
+.fl-me { max-width: 360px; margin-left: auto; margin-right: auto; text-align: center; padding: 14px; border-radius: 12px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); display: grid; gap: 2px; }
+.fl-me b { font: 700 20px/1.2 var(--f-ui); color: var(--strong); }
+.fl-me span, .fl-sub { font: 400 14px/1.4 var(--f-ui); color: var(--muted); }
+.fl-sub { display: block; text-align: center; margin-top: 8px; }
+.prose .fl-chats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 6px; }
+.prose .fl-chats li { margin: 0; padding: 9px 8px; text-align: center; border: 1px solid var(--line); border-radius: 10px; font: 700 14px/1.2 var(--f-ui); color: var(--strong); }
+.fl-pair, .fl-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fl-pair > div, .fl-tools > div { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--strong) 6%, transparent); display: grid; }
+.fl-pair b, .fl-tools b { font: 700 24px/1.1 var(--f-ui); color: var(--strong); }
+.fl-pair span, .fl-tools span { font: 400 14px/1.35 var(--f-ui); color: var(--muted); }
+.fl-helpers { padding: 16px; border-radius: 14px; border: 1px solid color-mix(in srgb, #ffd166 50%, transparent); background: color-mix(in srgb, #ffd166 7%, transparent); }
+.fl-helpers > p { margin: 0 0 10px; font: 400 15px/1.4 var(--f-ui); }
+.fl-helpers > p b { font: 700 26px/1 var(--f-ui); color: var(--strong); }
+.fl-dots { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 14px; }
+.fl-dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); transition: opacity .2s, transform .2s; }
+.flow.has-pick .fl-dots i:not(.is-on) { opacity: .18; }
+.flow.has-pick .fl-dots i.is-on { transform: scale(1.15); }
+.prose .fl-legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.prose .fl-legend li { margin: 0; padding: 0; }
+.fl-legend button { display: grid !important; grid-template-columns: 2.6em 1fr; gap: 10px; align-items: center; width: 100%; padding: 5px !important; border-radius: 10px; font: 400 14.5px/1.4 var(--f-ui) !important; }
+.fl-legend button:hover, .fl-legend button[aria-pressed="true"] { background: color-mix(in srgb, var(--strong) 7%, transparent) !important; }
+.fl-legend b { color: var(--strong); }
+.fl-n { display: grid; place-items: center; height: 2em; border-radius: 8px; background: var(--c); color: #111; font: 700 14px/1 var(--f-ui); }
+@container (max-width: 420px) { .fl-pair, .fl-tools { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .fl-dots i, .sp-seg { transition: none; } }
+
+/* --- the site header stays on screen; the story's tabs and the kit stick below it ---------------
+   --head-h is the header's height, measured by site.js (66px is what it is before the script runs). */
+:root { --head-h: 66px; scroll-padding-top: calc(var(--head-h) + 12px); }
+.site-head { position: sticky; top: 0; z-index: 20; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.vtabs { top: var(--head-h); }
+@media (min-width: 1100px) {
+  .kit { top: calc(var(--head-h) + 12px); }
+  .kit-box { max-height: calc(100vh - var(--head-h) - 28px); }
+}
+/* a page with game cards and no tabs still sizes them by the column they sit in */
+.prose:has(> .game) { container-type: inline-size; }

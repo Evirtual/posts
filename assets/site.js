@@ -56,8 +56,19 @@
   }
 
   // --- the kit: open beside the article on wide screens, folded on phones ---
+  // --- the kit: the header button shows or hides it, and the choice is remembered ---
   const kit = document.getElementById('kit');
-  if (kit && window.matchMedia('(min-width: 1100px)').matches) kit.open = true;
+  const kitSwitch = document.querySelector('.kit-switch');
+  if (kitSwitch && kit) {
+    const sync = () => kitSwitch.setAttribute('aria-expanded', String(root.dataset.kit === 'open'));
+    sync();
+    kitSwitch.addEventListener('click', () => {
+      root.dataset.kit = root.dataset.kit === 'open' ? 'closed' : 'open';
+      sync();
+      try { localStorage.setItem('kit', root.dataset.kit); } catch (e) { /* not saved: the choice lasts for this page only */ }
+      if (root.dataset.kit === 'open' && !matchMedia('(min-width: 1100px)').matches) document.getElementById('kit-aside').scrollIntoView({ block: 'start' });
+    });
+  } else if (kit && window.matchMedia('(min-width: 1100px)').matches) kit.open = true;
 
   // --- copying ---
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
@@ -109,6 +120,9 @@
 
   async function copyRich(btn) {
     const data = JSON.parse(document.getElementById('kit-data').textContent);
+    // a page with version tabs copies the version that is open
+    const open = document.documentElement.dataset.openVersion;
+    if (open && data.versions?.[open]) data.richHtml = data.versions[open].richHtml;
     // Plain-text twin of the rich copy, as the browser lays it out.
     const holder = document.createElement('div');
     holder.style.cssText = 'position:fixed;left:-10000px;top:0;width:680px;white-space:normal';
@@ -138,6 +152,27 @@
     const btn = e.target.closest('button[data-copy], button[data-copy-rich]');
     if (!btn) return;
     if (btn.hasAttribute('data-copy-rich')) copyRich(btn); else copyPlain(btn);
+  });
+
+  // --- game cards: a step shows its screen; swiping the screens moves the step ----------------
+  document.querySelectorAll('.game').forEach((card) => {
+    const track = card.querySelector('.game-shots');
+    const steps = [...card.querySelectorAll('[data-step]')];
+    const prev = card.querySelector('.game-nav.prev'), next = card.querySelector('.game-nav.next');
+    const count = steps.length;
+    let current = 0;
+    const mark = (k) => {
+      current = k;
+      steps.forEach((b, j) => (j === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+      prev.disabled = k === 0; next.disabled = k === count - 1;
+    };
+    const go = (k) => { k = Math.max(0, Math.min(count - 1, k)); track.scrollTo({ left: k * track.clientWidth, behavior: 'smooth' }); mark(k); };
+    steps.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); } });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => mark(Math.round(track.scrollLeft / track.clientWidth)), 80); });
+    mark(0);
   });
 
   // --- a picture, opened ---------------------------------------------------------------------
@@ -218,3 +253,49 @@
     sync();
   }
 })();
+
+// [bars] charts: a button picks the measure; bars resize and re-sort, biggest first
+document.querySelectorAll('.bars').forEach((chart) => {
+  const list = chart.querySelector('.bars-list');
+  const items = [...list.children];
+  const show = (k) => {
+    const v = items.map((li) => +li.dataset.v.split(',')[k]);
+    const max = Math.max(...v) || 1;
+    items.forEach((li, i) => { li.style.setProperty('--w', (v[i] / max * 100).toFixed(1) + '%'); li.querySelector('.bar-val').textContent = li.dataset.t.split('|')[k]; });
+    [...items].sort((x, y) => +y.dataset.v.split(',')[k] - +x.dataset.v.split(',')[k]).forEach((li) => list.appendChild(li));
+    chart.querySelectorAll('[data-metric]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.metric === k)));
+  };
+  chart.addEventListener('click', (e) => { const b = e.target.closest('[data-metric]'); if (b) show(+b.dataset.metric); });
+  show(0);
+});
+
+// [stages]: one stage open at a time
+document.querySelectorAll('.stages').forEach((c) => c.addEventListener('click', (e) => {
+  const row = e.target.closest('.st-row'); if (!row) return;
+  c.querySelectorAll('.st-row').forEach((r) => { const on = r === row && r.getAttribute('aria-expanded') !== 'true'; r.setAttribute('aria-expanded', String(on)); document.getElementById(r.getAttribute('aria-controls')).hidden = !on; });
+}));
+
+// [split] and [flow]: tap a part to pick it (again to let go); the rest dims
+const pickable = (sel, attr, items, onPick) => document.querySelectorAll(sel).forEach((c) => c.addEventListener('click', (e) => {
+  const t = e.target.closest(`[${attr}]`); if (!t) return;
+  const k = t.getAttribute(attr);
+  const now = c.dataset.pick === k ? '' : k;
+  c.dataset.pick = now; c.classList.toggle('has-pick', now !== '');
+  c.querySelectorAll(items).forEach((el) => el.classList.toggle('is-on', el.getAttribute(attr) === now));
+  onPick(c, now);
+}));
+pickable('.split', 'data-part', '[data-part]', (c, k) => c.querySelectorAll('.sp-item').forEach((b) => {
+  const on = b.dataset.part === k; b.setAttribute('aria-pressed', String(on));
+  const d = b.parentElement.querySelector('.sp-d'); if (d) d.hidden = !on;
+}));
+pickable('.flow', 'data-g', '[data-g]', (c, k) => c.querySelectorAll('.fl-legend button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === k))));
+
+// the sticky header's height, for what sticks below it (tabs, kit) and for jumps to a heading
+{
+  const head = document.querySelector('.site-head');
+  if (head) {
+    const set = () => document.documentElement.style.setProperty('--head-h', head.offsetHeight + 'px');
+    set();
+    if ('ResizeObserver' in window) new ResizeObserver(set).observe(head); else addEventListener('resize', set);
+  }
+}

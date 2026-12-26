@@ -87,7 +87,7 @@ for (const p of POSTS) {
 if (problems.length) { console.error('Not built:\n  ' + problems.join('\n  ')); process.exit(1); }
 
 // --- the Articles look ----------------------------------------------------------------------
-const articlesAssets = path.join('..', 'articles-site', 'docs', 'assets');
+const articlesAssets = [path.join('..', 'articles', 'docs', 'assets'), path.join('..', 'articles-site', 'docs', 'assets')].find((p) => fs.existsSync(p)) ?? path.join('..', 'articles', 'docs', 'assets');
 if (fs.existsSync(articlesAssets)) {
   fs.mkdirSync('assets/fonts', { recursive: true });
   for (const f of ['site.css', 'site.js']) fs.copyFileSync(path.join(articlesAssets, f), path.join('assets', f));
@@ -104,6 +104,11 @@ const THEME_SWITCH = `<button type="button" class="theme-switch" data-theme-cycl
       <svg class="ti ti-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>`;
+
+// The share kit opens and closes from the header, as on Articles (site.js wires the button): closed,
+// it is gone and the post sits in the middle. Its state is set before the page paints.
+const KIT_STATE = `<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>\n`;
+const KIT_SWITCH = `<button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button>`;
 
 const headEnd = `<div class="head-end"><a class="head-link" href="${ARTICLES_URL}/">Articles</a>${THEME_SWITCH}</div>`;
 
@@ -124,10 +129,10 @@ ${fonts ? `<link rel="preconnect" href="https://fonts.googleapis.com">\n<link re
 <script src="${base}assets/site.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#${skip.id}">${esc(skip.label)}</a>
+${main.includes('id="kit-aside"') ? KIT_STATE : ''}<a class="skip" href="#${skip.id}">${esc(skip.label)}</a>
 <header class="site-head">
   <nav aria-label="Site">${homeNav}</nav>
-  ${headEnd}
+  ${main.includes('id="kit-aside"') ? headEnd.replace('<div class="head-end">', '<div class="head-end">' + KIT_SWITCH) : headEnd}
 </header>
 ${main}
 <footer class="site-foot">
@@ -221,8 +226,8 @@ function imgRow(p, img, i) {
 }
 
 function kit(p) {
-  return `<aside class="kit" aria-label="Share kit">
-    <details class="kit-box" id="kit">
+  return `<aside class="kit" id="kit-aside" aria-label="Share kit">
+    <details class="kit-box" id="kit" open>
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the post for each platform, and its pictures</span></span></summary>
       <div class="kit-body">
         <section aria-labelledby="kit-post">

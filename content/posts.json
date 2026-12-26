@@ -118,6 +118,174 @@
         "instagram": "An Iron Man–style console that talks back.\n\nEvery figure on screen is measured, not simulated: your real CPU, GPU temperatures, network devices and the weather where you are.\n\nSpeak or type and he answers out loud. Research lives as threads on a board. It runs on your own Gemini or ChatGPT key, and Gemini has a free tier.\n\nFree and open source. Link in bio: JARVIS.\n\n#jarvis #ironman #ai #webdev #opensource #buildinpublic",
         "linkedin": "JARVIS is an Iron Man–style console you can talk to, built around one rule: every figure on screen is measured, not simulated. Real CPU cores, real GPU temperatures, the real devices on your network, the real weather where you are.\n\nYou speak or type, and answers stream in and are spoken as they're written. Research lives as threads on a board you can group, link and tidy by voice. Web search brings back sources, pictures and video inside the thread.\n\nIt runs on your own key: Gemini, which has a free tier, or ChatGPT. Connect both and it falls back from one to the other, and says why.\n\nTry it in the browser: https://jarvis.edgarasneverdauskas.com\nCode (AGPL-3.0): https://github.com/Evirtual/jarvis"
       }
+    },
+    {
+      "id": "arcade-week",
+      "kicker": "Arcade · one week, seven games",
+      "accent": "index",
+      "title": "Seven games in a week, built with Claude Code",
+      "summary": "Seven free browser games built in one week by Claude Code while I directed and played, and the numbers behind it.",
+      "project": "https://arcade.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-week.png",
+          "label": "Cover",
+          "alt": "Dark cover with the title Seven ordinary games in a week and four phone screens from the games."
+        }
+      ],
+      "text": {
+        "kofi": "Seven free browser games in one week: a slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them while I played on my phone and said what felt off.\n\nThe ideas are ordinary. How they got built is the interesting part, so I wrote it up five ways: the short story, how the agents worked, common questions, what directing meant, and the numbers.\n\nPlay: arcade.edgarasneverdauskas.com\nRead: articles.edgarasneverdauskas.com/arcade-week\n\nFree play only, no real money. A coffee keeps the domains up; the games stay free either way.",
+        "facebook": "Seven browser games in one week: a slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them while I played them on my phone and said what felt off.\n\nThe ideas are ordinary, the kind people have made for decades. What surprised me was everything in between: how fast one sentence became a game I could play, how much was checked before I ever saw it, and how much carried on while I slept.\n\nA few numbers from the week:\n• 479 commits to the games\n• 776 tests every deploy has to pass; 20 of 284 test runs failed, and none of those went live\n• 487 messages from me, 16,638 tool calls by Claude\n\nI wrote it up five ways, as tabs on one page: the short story, how it was built, common questions, what directing meant, and the numbers.\n\nPlay them free: https://arcade.edgarasneverdauskas.com\nThe whole story: https://articles.edgarasneverdauskas.com/arcade-week/",
+        "instagram": "Seven browser games in one week: a slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them while I played them on my phone and said what felt off.\n\nThe ideas are ordinary, the kind people have made for decades. What surprised me was everything in between: how fast one sentence became a game I could play, how much was checked before I ever saw it, and how much carried on while I slept.\n\nA few numbers from the week:\n• 479 commits to the games\n• 776 tests every deploy has to pass; 20 of 284 test runs failed, and none of those went live\n• 487 messages from me, 16,638 tool calls by Claude\n\nAll seven are free to play, with no real money. Link in bio: the arcade.\n\n#webgames #claudecode #aiagents #indiedev #buildinpublic",
+        "linkedin": "Seven browser games in one week: a slot, blackjack, poker, scratch tickets, Sudoku, an escape game and a match-three puzzle. Claude Code built them while I played them on my phone and said what felt off.\n\nThe ideas are ordinary, the kind people have made for decades. What surprised me was everything in between: how fast one sentence became a game I could play, how much was checked before I ever saw it, and how much carried on while I slept.\n\nA few numbers from the week:\n• 479 commits to the games\n• 776 tests every deploy has to pass; 20 of 284 test runs failed, and none of those went live\n• 487 messages from me, 16,638 tool calls by Claude\n\nI wrote it up five ways, as tabs on one page: the short story, how it was built, common questions, what directing meant, and the numbers.\n\nWhat would you have built first?\n\nPlay them free: https://arcade.edgarasneverdauskas.com\nThe whole story: https://articles.edgarasneverdauskas.com/arcade-week/"
+      }
+    },
+    {
+      "id": "arcade-chime-rush-40",
+      "kicker": "Arcade · Slot · 40 lines",
+      "accent": "index",
+      "title": "Chime Rush 40",
+      "summary": "The first of seven games built in a week, from one screenshot of a slot machine.",
+      "project": "https://chimerush40.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-chime-rush-40.png",
+          "label": "Cover",
+          "alt": "Cover in Chime Rush 40's colours: the title Chime Rush 40, the line \"The first of seven games built in a week, from one screenshot of a slot machine.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "The first of the seven games started with one screenshot of a slot machine and one line: build a simulation that plays the same.\n\nTwenty-two minutes later the first commit held a working slot. Twice I reported a bug that wasn't one: the game was right, it just didn't explain itself. And when I asked whether we had tests, the first run found a bug I hadn't noticed.\n\nPlay: chimerush40.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-chime-rush-40\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "The first of the seven games started with one screenshot of a slot machine and one line: build a simulation that plays the same.\n\nChime Rush 40: slot · 40 lines, one of seven free browser games Claude Code built in a week while I directed and played.\n\nTwenty-two minutes later the first commit held a working slot. Twice I reported a bug that wasn't one: the game was right, it just didn't explain itself. And when I asked whether we had tests, the first run found a bug I hadn't noticed.\n\nPlay it free: https://chimerush40.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-chime-rush-40/",
+        "instagram": "The first of the seven games started with one screenshot of a slot machine and one line: build a simulation that plays the same.\n\nChime Rush 40: slot · 40 lines, one of seven free browser games Claude Code built in a week while I directed and played.\n\nTwenty-two minutes later the first commit held a working slot. Twice I reported a bug that wasn't one: the game was right, it just didn't explain itself. And when I asked whether we had tests, the first run found a bug I hadn't noticed.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#slot #webgames #claudecode #indiedev",
+        "linkedin": "The first of the seven games started with one screenshot of a slot machine and one line: build a simulation that plays the same.\n\nChime Rush 40: slot · 40 lines, one of seven free browser games Claude Code built in a week while I directed and played.\n\nTwenty-two minutes later the first commit held a working slot. Twice I reported a bug that wasn't one: the game was right, it just didn't explain itself. And when I asked whether we had tests, the first run found a bug I hadn't noticed.\n\nPlay it free: https://chimerush40.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-chime-rush-40/"
+      }
+    },
+    {
+      "id": "arcade-nightcap",
+      "kicker": "Arcade · Blackjack",
+      "accent": "index",
+      "title": "Nightcap",
+      "summary": "Blackjack with a robot dealer and a moon meter, from a one-line message.",
+      "project": "https://nightcap.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-nightcap.png",
+          "label": "Cover",
+          "alt": "Cover in Nightcap's colours: the title Nightcap, the line \"Blackjack with a robot dealer and a moon meter, from a one-line message.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "Blackjack from one line: \"ok then let's create another app, blackjack.\"\n\nThen I asked whether plain blackjack was enough. Claude suggested a moon meter that pays for five winning rounds in a row, simulated 200,000 rounds first, and the Rules now say plainly that it tips the game your way by about 5%.\n\nPlay: nightcap.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-nightcap\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "Blackjack from one line: \"ok then let's create another app, blackjack.\"\n\nNightcap: blackjack, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThen I asked whether plain blackjack was enough. Claude suggested a moon meter that pays for five winning rounds in a row, simulated 200,000 rounds first, and the Rules now say plainly that it tips the game your way by about 5%.\n\nPlay it free: https://nightcap.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-nightcap/",
+        "instagram": "Blackjack from one line: \"ok then let's create another app, blackjack.\"\n\nNightcap: blackjack, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThen I asked whether plain blackjack was enough. Claude suggested a moon meter that pays for five winning rounds in a row, simulated 200,000 rounds first, and the Rules now say plainly that it tips the game your way by about 5%.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#blackjack #webgames #claudecode #indiedev",
+        "linkedin": "Blackjack from one line: \"ok then let's create another app, blackjack.\"\n\nNightcap: blackjack, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThen I asked whether plain blackjack was enough. Claude suggested a moon meter that pays for five winning rounds in a row, simulated 200,000 rounds first, and the Rules now say plainly that it tips the game your way by about 5%.\n\nPlay it free: https://nightcap.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-nightcap/"
+      }
+    },
+    {
+      "id": "arcade-velvet-river",
+      "kicker": "Arcade · Poker",
+      "accent": "index",
+      "title": "Velvet River",
+      "summary": "No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament.",
+      "project": "https://velvetriver.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-velvet-river.png",
+          "label": "Cover",
+          "alt": "Cover in Velvet River's colours: the title Velvet River, the line \"No-Limit Hold'em against robots that aren't stupid, up to a 10,000-player tournament.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "Poker against robots that \"should not be stupid\".\n\nEach robot has a style, a skill level and a face that shows a mood. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners, and another checks that no robot peeks at cards it shouldn't see.\n\nPlay: velvetriver.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-velvet-river\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "Poker against robots that \"should not be stupid\".\n\nVelvet River: poker, one of seven free browser games Claude Code built in a week while I directed and played.\n\nEach robot has a style, a skill level and a face that shows a mood. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners, and another checks that no robot peeks at cards it shouldn't see.\n\nPlay it free: https://velvetriver.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-velvet-river/",
+        "instagram": "Poker against robots that \"should not be stupid\".\n\nVelvet River: poker, one of seven free browser games Claude Code built in a week while I directed and played.\n\nEach robot has a style, a skill level and a face that shows a mood. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners, and another checks that no robot peeks at cards it shouldn't see.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#poker #texasholdem #webgames #claudecode",
+        "linkedin": "Poker against robots that \"should not be stupid\".\n\nVelvet River: poker, one of seven free browser games Claude Code built in a week while I directed and played.\n\nEach robot has a style, a skill level and a face that shows a mood. A test plays 2,400 hands and fails unless experts beat regulars and regulars beat beginners, and another checks that no robot peeks at cards it shouldn't see.\n\nPlay it free: https://velvetriver.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-velvet-river/"
+      }
+    },
+    {
+      "id": "arcade-lucky-foil",
+      "kicker": "Arcade · Scratch tickets",
+      "accent": "index",
+      "title": "Lucky Foil",
+      "summary": "Six scratch tickets, each with its exact prizes and odds printed.",
+      "project": "https://luckyfoil.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-lucky-foil.png",
+          "label": "Cover",
+          "alt": "Cover in Lucky Foil's colours: the title Lucky Foil, the line \"Six scratch tickets, each with its exact prizes and odds printed.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "Scratch tickets with the odds printed.\n\nSix tickets, each with its exact prize table in the Menu. Twice a prize amount came out wider than its scratch spot in GitHub's test browser, and both times the tests stopped it before it reached a phone.\n\nPlay: luckyfoil.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-lucky-foil\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "Scratch tickets with the odds printed.\n\nLucky Foil: scratch tickets, one of seven free browser games Claude Code built in a week while I directed and played.\n\nSix tickets, each with its exact prize table in the Menu. Twice a prize amount came out wider than its scratch spot in GitHub's test browser, and both times the tests stopped it before it reached a phone.\n\nPlay it free: https://luckyfoil.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lucky-foil/",
+        "instagram": "Scratch tickets with the odds printed.\n\nLucky Foil: scratch tickets, one of seven free browser games Claude Code built in a week while I directed and played.\n\nSix tickets, each with its exact prize table in the Menu. Twice a prize amount came out wider than its scratch spot in GitHub's test browser, and both times the tests stopped it before it reached a phone.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#scratchcards #webgames #claudecode #indiedev",
+        "linkedin": "Scratch tickets with the odds printed.\n\nLucky Foil: scratch tickets, one of seven free browser games Claude Code built in a week while I directed and played.\n\nSix tickets, each with its exact prize table in the Menu. Twice a prize amount came out wider than its scratch spot in GitHub's test browser, and both times the tests stopped it before it reached a phone.\n\nPlay it free: https://luckyfoil.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lucky-foil/"
+      }
+    },
+    {
+      "id": "arcade-jade-lattice",
+      "kicker": "Arcade · Sudoku",
+      "accent": "index",
+      "title": "Jade Lattice",
+      "summary": "A Sudoku from a three-word message, graded by how a person would solve it.",
+      "project": "https://jadelattice.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-jade-lattice.png",
+          "label": "Cover",
+          "alt": "Cover in Jade Lattice's colours: the title Jade Lattice, the line \"A Sudoku from a three-word message, graded by how a person would solve it.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "A Sudoku from three words: \"k next sudoku\".\n\nThe levels are graded by what a person would need to solve them, not just how many digits are given. Its one blocked deploy is my favourite catch of the week: a board a few pixels smaller in an older browser, which no phone of mine would have shown.\n\nPlay: jadelattice.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-jade-lattice\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "A Sudoku from three words: \"k next sudoku\".\n\nJade Lattice: sudoku, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe levels are graded by what a person would need to solve them, not just how many digits are given. Its one blocked deploy is my favourite catch of the week: a board a few pixels smaller in an older browser, which no phone of mine would have shown.\n\nPlay it free: https://jadelattice.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-jade-lattice/",
+        "instagram": "A Sudoku from three words: \"k next sudoku\".\n\nJade Lattice: sudoku, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe levels are graded by what a person would need to solve them, not just how many digits are given. Its one blocked deploy is my favourite catch of the week: a board a few pixels smaller in an older browser, which no phone of mine would have shown.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#sudoku #puzzle #webgames #claudecode",
+        "linkedin": "A Sudoku from three words: \"k next sudoku\".\n\nJade Lattice: sudoku, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe levels are graded by what a person would need to solve them, not just how many digits are given. Its one blocked deploy is my favourite catch of the week: a board a few pixels smaller in an older browser, which no phone of mine would have shown.\n\nPlay it free: https://jadelattice.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-jade-lattice/"
+      }
+    },
+    {
+      "id": "arcade-lilac-lantern",
+      "kicker": "Arcade · Escape game",
+      "accent": "index",
+      "title": "Lilac Lantern",
+      "summary": "An escape game played by lantern light, built three times.",
+      "project": "https://lilaclantern.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-lilac-lantern.png",
+          "label": "Cover",
+          "alt": "Cover in Lilac Lantern's colours: the title Lilac Lantern, the line \"An escape game played by lantern light, built three times.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "An escape game built three times.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay: lilaclantern.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-lilac-lantern\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/",
+        "instagram": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#escapegame #puzzle #webgames #claudecode",
+        "linkedin": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/"
+      }
+    },
+    {
+      "id": "arcade-pebble-tide",
+      "kicker": "Arcade · Match-three",
+      "accent": "index",
+      "title": "Pebble Tide",
+      "summary": "A match-three in a tide pool, with bosses and a gate to space.",
+      "project": "https://pebbletide.edgarasneverdauskas.com",
+      "images": [
+        {
+          "file": "arcade-pebble-tide.png",
+          "label": "Cover",
+          "alt": "Cover in Pebble Tide's colours: the title Pebble Tide, the line \"A match-three in a tide pool, with bosses and a gate to space.\" and three phone screens from the game."
+        }
+      ],
+      "text": {
+        "kofi": "A match-three in a tide pool, and a lag I could feel.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had bosses and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay: pebbletide.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-pebble-tide\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had bosses and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/",
+        "instagram": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had bosses and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#match3 #puzzle #webgames #claudecode",
+        "linkedin": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had bosses and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/"
+      }
     }
   ]
 }
