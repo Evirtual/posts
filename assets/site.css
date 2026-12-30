@@ -553,6 +553,9 @@ html.has-box { overflow: hidden; }
 }
 /* a story whose pictures bring their own background (bareFigures): no frame padding around them */
 .fig-bare .frame { padding: 0; }
+/* a picture of a small piece of a screen, shown at its real width */
+.fig-narrow .frame { max-width: min(100%, var(--fig-w)); margin-inline: auto; }
+.fig-narrow figcaption { max-width: min(100%, calc(var(--fig-w) + 160px)); margin-inline: auto; }
 
 /* --- version tabs: one story told several ways (build.mjs: versions) ------------------------ */
 .story:has(.vtabs) { container-type: inline-size; }
