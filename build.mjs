@@ -77,14 +77,17 @@ function social({ url, type, title, description, image }) {
 
 // --- checks ---------------------------------------------------------------------------------
 const problems = [];
-for (const p of POSTS) {
-  if (!/^[a-z0-9-]+$/.test(p.id)) problems.push(`${p.id}: id must be lowercase letters, digits and dashes`);
+for (const post of POSTS) {
+  if (!/^[a-z0-9-]+$/.test(post.id)) problems.push(`${post.id}: id must be lowercase letters, digits and dashes`);
+  const r = post.refined;
+  if (r && !(/^\d{4}-\d{2}-\d{2}$/.test(r.date) && /^\d{4}-\d{2}-\d{2}$/.test(r.built) && r.built < r.date)) problems.push(`${post.id}: refined needs a date after its built date (YYYY-MM-DD)`);
+  for (const p of r ? [post, { ...post, ...r, images: r.images ?? post.images, id: post.id + ' refined' }] : [post])
   for (const key of ORDER) {
-    const text = p.text[key];
+    const text = p.text?.[key];
     if (!text) { problems.push(`${p.id}: no ${PLATFORMS[key].name} text`); continue; }
     if (text.length > PLATFORMS[key].limit) problems.push(`${p.id}: ${PLATFORMS[key].name} is ${text.length} of ${PLATFORMS[key].limit}`);
   }
-  for (const img of p.images) if (!fs.existsSync(`images/${img.file}`)) problems.push(`${p.id}: missing images/${img.file}`);
+  for (const img of [...post.images, ...(r?.images ?? [])]) if (!fs.existsSync(`images/${img.file}`)) problems.push(`${post.id}: missing images/${img.file}`);
 }
 if (problems.length) { console.error('Not built:\n  ' + problems.join('\n  ')); process.exit(1); }
 
@@ -166,7 +169,26 @@ function addedDates(repo, pattern) {
 const ARTICLE_DATES = addedDates(path.join('..', 'articles'), 'docs/*/index.html');
 const OWN_DATES = addedDates('.', '*/index.html');
 const TODAY = new Date().toISOString().slice(0, 10);
-for (const [i, p] of POSTS.entries()) { p.added = ARTICLE_DATES[p.id] || OWN_DATES[p.id] || TODAY; p.order = i; }
+for (const [i, p] of POSTS.entries()) { p.added = p.refined?.date || ARTICLE_DATES[p.id] || OWN_DATES[p.id] || TODAY; p.order = i; }
+
+// --- dated versions -------------------------------------------------------------------------------
+/* A post with "refined" has two versions, as its article: the refined one first and open, then the
+   one as built, which is the post's own fields unchanged. Each version has its own title, summary,
+   platform texts and pictures (a refined version without pictures of its own keeps the built ones);
+   the older one's ids are prefixed with its date, so every copy button copies its own version. */
+const longDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+const edId = (d) => longDay(d).toLowerCase().replace(/ /g, '-');
+function editionsOf(p) {
+  if (!p.refined) return [{ ...p, P: '', current: true }];
+  const r = p.refined;
+  return [
+    { ...p, ...r, text: r.text, images: r.images ?? p.images, P: '', current: true, id: p.id, edition: edId(r.date), label: longDay(r.date), sub: 'refined' },
+    { ...p, P: edId(r.built) + '--', id: p.id, edition: edId(r.built), label: longDay(r.built), sub: 'built' },
+  ];
+}
+const NEWEST = (p) => editionsOf(p)[0];
+// "31 December" -> 31 Dec<span class="rest">ember</span>: narrow phones hide the rest (May has none)
+const shortMonth = (label) => esc(label).replace(/([A-Z][a-z]{2})([a-z]+)$/, '$1<span class="rest">$2</span>');
 const BY_NEWEST = [...POSTS].sort((x, y) => (y.added > x.added) - (y.added < x.added) || x.order - y.order);
 const dayLabel = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
@@ -178,7 +200,8 @@ const FINDER = `<div class="finder" role="search" hidden>
   </div>`;
 
 // --- the home page: a card per post, as on Articles -----------------------------------------
-function card(p) {
+function card(post) {
+  const p = NEWEST(post);
   const lead = p.images[0];
   return `<article class="card" data-accent="${attr(themeOf(p))}" data-added="${p.added}" data-order="${p.order}">
       <div class="frame"><img src="images/${attr(lead.file)}" alt="${attr(lead.alt)}" loading="lazy" decoding="async"></div>
@@ -186,7 +209,7 @@ function card(p) {
         <p class="kicker">${esc(p.kicker)}</p>
         <h2><a class="card-link" href="${attr(p.id)}/">${esc(p.title)}</a></h2>
         <p class="sub">${esc(p.summary)}</p>
-        <p class="meta">${pictures(p)} · ${ORDER.length} platforms · <time datetime="${p.added}" title="${ARTICLE_DATES[p.id] ? 'When its article was added to Articles' : 'When it was added here'}">${dayLabel(p.added)}</time></p>
+        <p class="meta">${pictures(p)} · ${ORDER.length} platforms · <time datetime="${p.added}" title="${p.refined ? 'When it was refined' : ARTICLE_DATES[p.id] ? 'When its article was added to Articles' : 'When it was added here'}">${dayLabel(p.added)}</time>${p.refined ? ' <small class="word" data-word="refined">refined</small>' : ''}</p>
         <p class="links"><a href="${attr(p.id)}/">Open the post <span aria-hidden="true">→</span></a></p>
         <p class="elsewhere"><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true"> ↗</span></a></p>
       </div>
@@ -213,7 +236,7 @@ function prose(text) {
 }
 
 function figure(p, img, i) {
-  const key = `${p.id}-${i}`;
+  const key = `${p.P}${p.id}-${i}`;
   return `<figure class="fig${i === 0 ? ' fig-cover' : ''}" id="fig-${key}">
   <div class="frame"><img src="../images/${attr(img.file)}" alt="${attr(img.alt)}" decoding="async" tabindex="0" role="button" aria-label="Open this picture"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>
   <figcaption>
@@ -230,7 +253,7 @@ function figure(p, img, i) {
 function share(p, key) {
   const pl = PLATFORMS[key];
   const text = p.text[key];
-  const id = `share-${key}`;
+  const id = `${p.P}share-${key}`;
   return `<div class="share">
           <div class="share-head">
             <h3>${esc(pl.name)}</h3>
@@ -242,7 +265,7 @@ function share(p, key) {
 }
 
 function imgRow(p, img, i) {
-  const key = `${p.id}-${i}`;
+  const key = `${p.P}${p.id}-${i}`;
   return `<li class="img-row">
           <img src="../images/${attr(img.file)}" alt="" loading="lazy" decoding="async" tabindex="0" role="button" aria-label="Open ${attr(img.label.toLowerCase())} full size">
           <p class="img-name">${i + 1}. ${esc(img.label)}<span>${esc(img.file)}</span></p>
@@ -258,58 +281,121 @@ function imgRow(p, img, i) {
         </li>`;
 }
 
-function kit(p) {
+// The kit's contents for one version; with two, each is a part the date choice shows or hides.
+function kitParts(p) {
+  return `<section aria-labelledby="${p.P}kit-post">
+          <h2 id="${p.P}kit-post">Post</h2>
+          <div class="btn-grid">
+            <button type="button" class="btn primary" data-copy="${p.P}story-title">Copy title</button>
+            <button type="button" class="btn wide" data-copy="${p.P}story-dek">Copy summary</button>
+          </div>
+          <p class="kit-note">The title is for Ko-fi, the one platform here with a title field. Upload the pictures in the order they are numbered.</p>
+        </section>
+        <section aria-labelledby="${p.P}kit-share">
+          <h2 id="${p.P}kit-share">Platforms (${ORDER.length})</h2>
+        ${ORDER.map((k) => share(p, k)).join('\n        ')}
+        </section>
+        <section aria-labelledby="${p.P}kit-images">
+          <h2 id="${p.P}kit-images">Pictures (${p.images.length})</h2>
+          <ul class="img-list">
+        ${p.images.map((img, i) => imgRow(p, img, i)).join('\n        ')}
+          </ul>
+        </section>`;
+}
+
+function kit(post) {
+  const eds = editionsOf(post);
+  const body = eds.length === 1 ? kitParts(eds[0])
+    : eds.map((e) => `<div class="kit-edition" data-kit-edition="${e.edition}"${e.current ? '' : ' hidden'}>
+        <p class="kit-note kit-which">This kit: the ${esc(e.label)} version, ${esc(e.sub)}.</p>
+        ${kitParts(e)}
+        </div>`).join('\n        ');
   return `<aside class="kit" id="kit-aside" aria-label="Share kit" data-built>
     <details class="kit-box" id="kit">
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the post for each platform, and its pictures</span></span></summary>
       <div class="kit-body">
-        <section aria-labelledby="kit-post">
-          <h2 id="kit-post">Post</h2>
-          <div class="btn-grid">
-            <button type="button" class="btn primary" data-copy="story-title">Copy title</button>
-            <button type="button" class="btn wide" data-copy="story-dek">Copy summary</button>
-          </div>
-          <p class="kit-note">The title is for Ko-fi, the one platform here with a title field. Upload the pictures in the order they are numbered.</p>
-        </section>
-        <section aria-labelledby="kit-share">
-          <h2 id="kit-share">Platforms (${ORDER.length})</h2>
-        ${ORDER.map((k) => share(p, k)).join('\n        ')}
-        </section>
-        <section aria-labelledby="kit-images">
-          <h2 id="kit-images">Pictures (${p.images.length})</h2>
-          <ul class="img-list">
-        ${p.images.map((img, i) => imgRow(p, img, i)).join('\n        ')}
-          </ul>
-        </section>
+        ${body}
       </div>
     </details>
   </aside>`;
 }
 
-function postMain(p, i) {
-  const others = POSTS.filter((o) => o !== p);
-  return `<main class="layout" id="main">
-  ${kit(p)}
-  <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
-    <header class="story-head">
+// One version of the post as it reads: its header, its pictures and its text (LinkedIn's).
+function storyPart(p, i) {
+  const open = p.current ? 'h1' : 'h2 class="h1"', close = p.current ? 'h1' : 'h2';
+  return `<header class="story-head">
       <p class="kicker">Post ${i + 1} · ${esc(p.kicker)}</p>
-      <h1 id="story-title">${esc(p.title)}</h1>
-      <p class="dek" id="story-dek">${esc(p.summary)}</p>
+      <${open} id="${p.P}story-title">${esc(p.title)}</${close}>
+      <p class="dek" id="${p.P}story-dek">${esc(p.summary)}</p>
       <p class="byline"><span>Edgaras Neverdauskas</span><span>${pictures(p)}</span><span>${ORDER.length} platforms</span></p>
-      <nav class="also" aria-label="This post's project">
+      <nav class="also" aria-label="${p.current ? "This post's project" : "This version's project"}">
         <p><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true"> ↗</span></a></p>
       </nav>
     </header>
     ${figure(p, p.images[0], 0)}
-    <div class="prose" id="article-body">
+    <div class="prose"${p.current ? ' id="article-body"' : ''}>
       ${prose(p.text[PREVIEW])}
     </div>
-    ${p.images.slice(1).map((img, j) => figure(p, img, j + 1)).join('\n    ')}
+    ${p.images.slice(1).map((img, j) => figure(p, img, j + 1)).join('\n    ')}`;
+}
+
+// The date choice: #edition-<id> opens an older version; the newest needs no address. Story and kit
+// follow it, and so do the page's title and the copy buttons (their ids are the version's own).
+function datesPart(eds) {
+  const choice = `<nav class="dates" aria-labelledby="dates-tag"><p class="sr" id="dates-tag">Version</p><ol>${eds.map((e) => `<li><a href="#edition-${e.edition}" data-edition-link="${e.edition}"${e.current ? ' aria-current="true"' : ''} aria-label="${attr(e.label + ', ' + e.sub)}"><b>${shortMonth(e.label)}</b><small data-word="${attr(e.sub)}">${esc(e.sub)}</small></a></li>`).join('')}</ol></nav>`;
+  const olds = JSON.stringify(eds.filter((e) => !e.current).map((e) => e.edition));
+  const early = `<script>(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=${olds}.find((id)=>h==='edition-'+id||h.startsWith(id+'--'));if(m)document.documentElement.dataset.earlyEdition=m})()</script>`;
+  return choice + early;
+}
+const EDITIONS_SCRIPT = `<script>
+(() => {
+  const eds = () => [...document.querySelectorAll('.edition[data-edition]')];
+  const chosen = () => {
+    const h = decodeURIComponent(location.hash.slice(1)), all = eds();
+    const hit = all.find((x) => h === 'edition-' + x.dataset.edition || h.startsWith(x.dataset.edition + '--'));
+    return (hit ?? all[0]).dataset.edition;
+  };
+  const show = (scroll) => {
+    const ed = chosen();
+    delete document.documentElement.dataset.earlyEdition;
+    document.documentElement.dataset.editions = '';
+    eds().forEach((x) => { x.hidden = x.dataset.edition !== ed; });
+    document.querySelectorAll('[data-kit-edition]').forEach((x) => { x.hidden = x.dataset.kitEdition !== ed; });
+    document.querySelectorAll('[data-edition-link]').forEach((l) => (l.dataset.editionLink === ed ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')));
+    const h1 = document.querySelector('.edition:not([hidden]) :is(h1, h2.h1)');
+    if (h1) document.title = h1.textContent + ' — Posts';
+    const ol = document.querySelector('.dates ol'), cur = ol && ol.querySelector('[aria-current]');
+    if (cur) { const a = cur.offsetLeft - ol.offsetLeft, b = a + cur.offsetWidth; if (a < ol.scrollLeft) ol.scrollLeft = a - 4; else if (b > ol.scrollLeft + ol.clientWidth) ol.scrollLeft = b - ol.clientWidth + 4; }
+    if (scroll) scrollTo(0, Math.max(0, document.getElementById('story').getBoundingClientRect().top + scrollY - (document.querySelector('.site-head')?.offsetHeight ?? 0) - 8));
+  };
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest('[data-edition-link]');
+    if (!l) return;
+    e.preventDefault();
+    const to = l.dataset.editionLink, first = eds()[0]?.dataset.edition;
+    if (to === first) { history.pushState(null, '', location.pathname + location.search); show(true); }
+    else location.hash = 'edition-' + to;
+  });
+  addEventListener('hashchange', () => show(true));
+  addEventListener('popstate', () => show(false));
+  show(false);
+})();
+</script>`;
+
+function postMain(post, i) {
+  const others = POSTS.filter((o) => o !== post);
+  const eds = editionsOf(post);
+  const body = eds.length === 1 ? storyPart(eds[0], i)
+    : `${datesPart(eds)}\n${eds.map((e) => `  <section class="edition" id="edition-${e.edition}" data-edition="${e.edition}"${e.current ? ' data-newest' : ' hidden'} aria-label="The ${esc(e.label)} version">\n    ${storyPart(e, i)}\n  </section>`).join('\n')}`;
+  return `<main class="layout" id="main">
+  ${kit(post)}
+  <article class="story" id="story" aria-labelledby="story-title" tabindex="-1">
+    ${body}
     <footer class="story-foot">
-      <p class="also-end"><span><a href="../">All posts</a></span>${others.map((o) => `<span><a href="../${attr(o.id)}/">${esc(o.title)}</a></span>`).join('')}</p>
+      <p class="also-end"><span><a href="../">All posts</a></span>${others.map((o) => `<span><a href="../${attr(o.id)}/">${esc(NEWEST(o).title)}</a></span>`).join('')}</p>
     </footer>
   </article>
-</main>`;
+</main>${eds.length > 1 ? '\n' + EDITIONS_SCRIPT : ''}`;
 }
 
 fs.writeFileSync('index.html', page({
@@ -326,7 +412,8 @@ fs.writeFileSync('index.html', page({
   }),
   main: indexMain,
 }));
-POSTS.forEach((p, i) => {
+POSTS.forEach((post, i) => {
+  const p = NEWEST(post);
   fs.mkdirSync(p.id, { recursive: true });
   fs.writeFileSync(`${p.id}/index.html`, page({
     theme: themeOf(p),
@@ -336,11 +423,11 @@ POSTS.forEach((p, i) => {
     homeNav: `<a class="home" href="../"><span aria-hidden="true">←</span> All posts</a>`,
     skip: { id: 'story', label: 'Skip to the post' },
     share: social({ url: `${SITE_URL}/${p.id}/`, type: 'article', title: p.title, description: p.summary, image: p.images[0] }),
-    main: postMain(p, i),
+    main: postMain(post, i),
   }));
 });
 
-const counts = POSTS.map((p) => `${p.id}/ (${themeOf(p)} theme): ` + ORDER.map((k) => `${PLATFORMS[k].name} ${p.text[k].length}/${PLATFORMS[k].limit}`).join(', '));
+const counts = POSTS.flatMap((post) => editionsOf(post).map((p) => `${p.id}/${post.refined ? ' ' + p.sub : ''} (${themeOf(p)} theme): ` + ORDER.map((k) => `${PLATFORMS[k].name} ${p.text[k].length}/${PLATFORMS[k].limit}`).join(', ')));
 console.log(`Built index.html and ${POSTS.length} post pages, styled with ${fs.existsSync(articlesAssets) ? 'the Articles assets, freshly copied' : 'the committed copy of the Articles assets'}\n  ` + counts.join('\n  '));
 
 // --- fresh assets: every page asks for site.css and site.js by a hash of their contents, so a
