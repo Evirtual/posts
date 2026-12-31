@@ -24,11 +24,11 @@
 <meta name="twitter:image:alt" content="CSS 3D Lab: 3D on the web, no WebGL required.">
 <script>try{var t=localStorage.getItem('articles-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="../images/cover-all-projects.png" type="image/png">
-<link rel="stylesheet" href="../assets/site.css?v=5b140e87e9">
-<script src="../assets/site.js?v=62446a6686" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=c1c3bb4ca3">
+<script src="../assets/site.js?v=dfc7fac831" defer></script>
 </head>
 <body>
-<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>
+<script>document.documentElement.dataset.kit='closed';try{localStorage.removeItem('kit')}catch(e){}</script>
 <a class="skip" href="#story">Skip to the post</a>
 <header class="site-head">
   <nav aria-label="Site"><a class="home" href="../"><span aria-hidden="true">←</span> All posts</a></nav>
@@ -40,8 +40,8 @@
     </button></div>
 </header>
 <main class="layout" id="main">
-  <aside class="kit" id="kit-aside" aria-label="Share kit">
-    <details class="kit-box" id="kit" open>
+  <aside class="kit" id="kit-aside" aria-label="Share kit" data-built>
+    <details class="kit-box" id="kit">
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the post for each platform, and its pictures</span></span></summary>
       <div class="kit-body">
         <section aria-labelledby="kit-post">

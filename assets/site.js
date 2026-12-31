@@ -55,20 +55,20 @@
     });
   }
 
-  // --- the kit: open beside the article on wide screens, folded on phones ---
-  // --- the kit: the header button shows or hides it, and the choice is remembered ---
+  // --- the kit: closed on every visit, everywhere; the header button shows or hides it. Nothing is
+  // remembered: the article is the main thing. Closing leaves the reader where they were. ---
   const kit = document.getElementById('kit');
   const kitSwitch = document.querySelector('.kit-switch');
+  try { localStorage.removeItem('kit'); } catch (e) { /* nothing saved to remove */ }
   if (kitSwitch && kit) {
-    const sync = () => kitSwitch.setAttribute('aria-expanded', String(root.dataset.kit === 'open'));
+    const sync = () => { const open = root.dataset.kit === 'open'; kitSwitch.setAttribute('aria-expanded', String(open)); kit.open = open; };
     sync();
     kitSwitch.addEventListener('click', () => {
       root.dataset.kit = root.dataset.kit === 'open' ? 'closed' : 'open';
       sync();
-      try { localStorage.setItem('kit', root.dataset.kit); } catch (e) { /* not saved: the choice lasts for this page only */ }
       if (root.dataset.kit === 'open' && !matchMedia('(min-width: 1100px)').matches) document.getElementById('kit-aside').scrollIntoView({ block: 'start' });
     });
-  } else if (kit && window.matchMedia('(min-width: 1100px)').matches) kit.open = true;
+  } else if (kit) kit.open = false; // a page from an older build: its kit folds closed too
 
   // --- copying ---
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);

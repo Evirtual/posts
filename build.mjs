@@ -107,9 +107,9 @@ const THEME_SWITCH = `<button type="button" class="theme-switch" data-theme-cycl
       <svg class="ti ti-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
     </button>`;
 
-// The share kit opens and closes from the header, as on Articles (site.js wires the button): closed,
+// The share kit is closed on every visit and opens from the header, as on Articles (site.js wires the button): closed,
 // it is gone and the post sits in the middle. Its state is set before the page paints.
-const KIT_STATE = `<script>try{var k=localStorage.getItem('kit');}catch(e){}document.documentElement.dataset.kit=k||(matchMedia('(min-width: 1100px)').matches?'open':'closed');</script>\n`;
+const KIT_STATE = `<script>document.documentElement.dataset.kit='closed';try{localStorage.removeItem('kit')}catch(e){}</script>\n`;
 const KIT_SWITCH = `<button type="button" class="kit-switch" aria-controls="kit-aside" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span>Share kit</span></button>`;
 
 const headEnd = `<div class="head-end"><a class="head-link" href="${ARTICLES_URL}/">Articles</a>${THEME_SWITCH}</div>`;
@@ -259,8 +259,8 @@ function imgRow(p, img, i) {
 }
 
 function kit(p) {
-  return `<aside class="kit" id="kit-aside" aria-label="Share kit">
-    <details class="kit-box" id="kit" open>
+  return `<aside class="kit" id="kit-aside" aria-label="Share kit" data-built>
+    <details class="kit-box" id="kit">
       <summary><span class="kit-sum"><span class="kit-title">Share kit</span><span class="kit-hint">Copy the post for each platform, and its pictures</span></span></summary>
       <div class="kit-body">
         <section aria-labelledby="kit-post">

@@ -83,7 +83,7 @@
 }
 :root[data-page="jarvis"] .prose h2::before { content: ""; display: block; width: 32px; height: 2px; margin-bottom: 14px; background: var(--accent); }
 :root[data-page="jarvis"] .prose strong { color: var(--strong); }
-:root[data-page="jarvis"] .story-head h1 { text-transform: none; }
+:root[data-page="jarvis"] .story-head :is(h1, h2.h1) { text-transform: none; }
 :root[data-page="jarvis"] .kit-box { border-top: 2px solid var(--accent); }
 :root[data-page="jarvis"] .btn, :root[data-page="jarvis"] .chip, :root[data-page="jarvis"] .kit-title { text-transform: uppercase; letter-spacing: 0.06em; font-size: 11.5px; }
 :root[data-page="jarvis"] .theme-switch button { text-transform: uppercase; letter-spacing: 0.08em; font-size: 11px; }
@@ -218,8 +218,9 @@ a:hover { text-decoration-thickness: 2px; }
 
 .story-head { max-width: 68ch; margin: clamp(8px, 3vw, 28px) 0 30px; }
 .kicker { margin: 0 0 14px; font: 600 12.5px/1.35 var(--f-kicker); letter-spacing: var(--kicker-track); text-transform: uppercase; color: var(--accent2); }
-.story-head h1 {
-  margin: 0; color: var(--strong); text-wrap: balance;
+/* one h1 per page: the titles of the other tabs and older versions are h2 that look the same */
+.story-head :is(h1, h2.h1) {
+  margin: 0; padding: 0; border: 0; color: var(--strong); text-wrap: balance;
   font: var(--h1-weight) clamp(32px, 5.2vw, 54px) / 1.06 var(--f-display); letter-spacing: var(--h-track);
 }
 .dek { margin: 18px 0 0; font-size: clamp(19px, 2.1vw, 23px); line-height: 1.45; color: var(--text); text-wrap: pretty; }
@@ -647,6 +648,8 @@ html.has-box { overflow: hidden; }
 .kit-switch:hover { color: var(--strong); border-color: var(--muted); }
 .kit-switch[aria-expanded="true"] { color: var(--strong); background: color-mix(in srgb, var(--strong) 8%, transparent); }
 :root[data-kit="closed"] .kit { display: none; }
+/* without scripts nothing can be copied: a page built with the header button shows the article alone */
+:root:not([data-kit]) .kit[data-built] { display: none; }
 :root[data-kit] .kit-box > summary { pointer-events: none; cursor: default; }
 :root[data-kit] .kit-box > summary::after { display: none; }
 @media (min-width: 1100px) {
@@ -778,3 +781,36 @@ html.has-box { overflow: hidden; }
 .dash-step b { color: var(--strong); font-weight: 700; }
 .dash-step span { font-size: 14px; line-height: 1.4; }
 .shot.is-dash .shot__pane img { width: 1100px; max-width: none; }
+
+/* --- dated versions of one story (build.mjs: editions) --------------------------------------- */
+/* The dates are one bar as wide as the tabs below, newest first at the left, the chosen one filled.
+   Two share the width; more than fit scroll sideways inside the bar, faded only on a side where more
+   follows (site: data-more on the list). Without scripts every version shows, one under the other. */
+.dates { margin: 0 0 14px; }
+.dates ol { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.dates ol::-webkit-scrollbar { display: none; }
+.prose .dates li, .dates li { flex: 1 0 auto; margin: 0; padding: 0; }
+.dates li::before { content: none; }
+.dates a { display: flex; justify-content: center; align-items: baseline; gap: 7px; white-space: nowrap; padding: 10px 16px; border-radius: 10px; text-decoration: none; color: var(--muted); font: 500 15px/1.3 var(--f-ui); }
+.dates a b { font-weight: 600; }
+.dates a small { font: 600 13.5px/1 var(--f-ui); }
+.dates a:hover { color: var(--strong); }
+/* inside the bar, so the bar's edge never cuts it */
+.dates a:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.dates a[aria-current] { background: var(--strong); color: var(--bg); }
+.dates a[aria-current]:focus-visible { outline-color: var(--bg); }
+/* the colour belongs to the word: "refined" yellow, "built" green, readable on the ground behind it
+   (the bar, or the filled chosen part, which is the other way round); other words stay plain */
+.dates small[data-word="refined"] { color: light-dark(#8a5a00, #ffc83a); }
+.dates small[data-word="built"] { color: light-dark(#1b7a3d, #7fd99a); }
+.dates a[aria-current] small[data-word="refined"] { color: light-dark(#ffc83a, #8a5a00); }
+.dates a[aria-current] small[data-word="built"] { color: light-dark(#7fd99a, #1b7a3d); }
+.dates ol[data-more="left"] { mask-image: linear-gradient(90deg, transparent, #000 36px); }
+.dates ol[data-more="right"] { mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.dates ol[data-more="both"] { mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+/* without scripts the versions follow each other with a rule between; with them, one shows at a time */
+html:not([data-editions]) .edition + .edition { margin-top: 3em; padding-top: 2em; border-top: 1px solid var(--line); }
+.edition[hidden] { display: none; }
+/* five tabs on the narrowest phones: labels a little smaller, so they don't touch */
+@container (max-width: 340px) { .vtabs a { font-size: 11.5px; letter-spacing: -0.01em; padding-inline: 0; } }
+html[data-early-edition] .edition[data-newest] { display: none; }
