@@ -155,7 +155,7 @@
   });
 
   // --- game cards: a step shows its screen; swiping the screens moves the step ----------------
-  document.querySelectorAll('.game').forEach((card) => {
+  document.querySelectorAll('.game:not(.dash)').forEach((card) => {
     const track = card.querySelector('.game-shots');
     const steps = [...card.querySelectorAll('[data-step]')];
     const prev = card.querySelector('.game-nav.prev'), next = card.querySelector('.game-nav.next');
@@ -202,6 +202,11 @@
     box.innerHTML = `<button type="button" class="shot__x" aria-label="Close the picture">✕</button>
       <div class="shot__pane"><img src="${img.currentSrc || img.src}" alt="${img.alt.replace(/"/g, '&quot;')}"></div>
       <p class="shot__hint">Click the picture for its full size · Esc closes</p>`;
+    if (img.classList.contains('dash-img') && innerWidth < 1000) {
+      // a whole desktop screen on a phone: open it at a size its text can be read at, to look around in
+      box.classList.add('is-full', 'is-dash');
+      box.querySelector('.shot__hint').textContent = 'Swipe to look around · tap the picture to see it whole · ✕ closes';
+    }
     document.body.appendChild(box);
     document.documentElement.classList.add('has-box');
     box.querySelector('.shot__x').focus({ preventScroll: true });
@@ -214,14 +219,14 @@
   }
 
   document.addEventListener('click', (e) => {
-    const img = e.target.closest('.fig .frame img, .img-row > img');
+    const img = e.target.closest('.fig .frame img, .img-row > img, .dash-img');
     if (!img || box) return;
     openBox(img);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && box) closeBox();
     // a picture is reachable from the keyboard: Enter or Space on a focused one opens it
-    if ((e.key === 'Enter' || e.key === ' ') && !box && e.target.matches?.('.fig .frame img, .img-row > img')) {
+    if ((e.key === 'Enter' || e.key === ' ') && !box && e.target.matches?.('.fig .frame img, .img-row > img, .dash-img')) {
       e.preventDefault();
       openBox(e.target);
     }
@@ -344,4 +349,61 @@ pickable('.flow', 'data-g', '[data-g]', (c, k) => c.querySelectorAll('.fl-legend
     if (e.key === '/' && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { e.preventDefault(); input.focus(); }
     if (e.key === 'Escape' && document.activeElement === input && input.value) { input.value = ''; apply(); }
   });
+})();
+
+// A [dash] piece (build.mjs): one picture of the dashboard per game and stage. A game button or a step
+// changes only that one; the other stays. Only the picture shown is loaded; once the piece is near the
+// screen, the others for the same game and stage are fetched quietly, one at a time, when the browser
+// is idle. The picture is swapped only once the new one is decoded, so nothing flashes or jumps.
+(() => {
+  for (const card of document.querySelectorAll('.dash[data-dash]')) {
+    const D = JSON.parse(card.dataset.dash);
+    const img = card.querySelector('.dash-img');
+    const said = card.querySelector('[data-dash-said]');
+    let game = card.dataset.game, stage = +card.dataset.stage, turn = 0;
+    const src = (g, s) => `dash/${g}-${s}.webp`;
+    const got = new Set([src(game, stage)]);
+    const fetchQuietly = (g, s) => { const u = src(g, s); if (got.has(u)) return; got.add(u); const i = new Image(); i.decoding = 'async'; i.src = u; };
+    const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+    const warm = () => {
+      // the other stages of this game first, then this stage of the other games
+      const next = [...D.steps.map((_, s) => [game, s]), ...Object.keys(D.names).map((g) => [g, stage])];
+      const step = () => { const n = next.shift(); if (!n) return; fetchQuietly(...n); idle(step); };
+      idle(step);
+    };
+    const mark = () => {
+      for (const b of card.querySelectorAll('[data-game]')) if (b !== card) b.setAttribute('aria-pressed', String(b.dataset.game === game));
+      card.querySelectorAll('[data-stage]').forEach((b) => (+b.dataset.stage === stage ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    };
+    const show = async (g, s, tell = true) => {
+      game = g; stage = s; mark();
+      const me = ++turn, u = src(g, s), alt = D.alts[`${g}-${s}`];
+      got.add(u);
+      const next = new Image(); next.src = u;
+      try { await next.decode(); } catch { /* shown anyway: the browser will draw it when it can */ }
+      if (me !== turn) return; // a later choice won
+      img.src = u; img.alt = alt; img.setAttribute('aria-label', `Open larger: ${alt}`);
+      if (tell) said.textContent = `${D.names[g]}, ${D.steps[s]}`;
+      warm();
+    };
+    card.addEventListener('click', (e) => {
+      const b = e.target.closest('button[data-game], button[data-stage]');
+      if (!b) return;
+      if (b.dataset.game) show(b.dataset.game, stage); else show(game, +b.dataset.stage);
+    });
+    // arrows on the picture or a step move between stages, as on the game cards
+    card.addEventListener('keydown', (e) => {
+      if (!e.target.matches('.dash-img, [data-stage]')) return;
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      const s = Math.max(0, Math.min(D.steps.length - 1, stage + d));
+      if (s !== stage) { show(game, s); if (e.target.dataset.stage) card.querySelector(`[data-stage="${s}"]`).focus(); }
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); warm(); } }, { rootMargin: '400px' });
+      io.observe(card);
+    }
+    mark();
+  }
 })();

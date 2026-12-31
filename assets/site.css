@@ -756,3 +756,25 @@ html.has-box { overflow: hidden; }
 .find-status { margin: 0 0 18px; color: var(--muted); font: 500 15px/1.5 var(--f-ui); }
 .find-status button { margin-left: 8px; border: 0; background: none; padding: 0; color: var(--link, var(--strong)); font: inherit; text-decoration: underline; cursor: pointer; }
 .cards > .card[hidden] { display: none; }
+
+/* --- a [dash] piece: the game card's look, with a desktop screen for a picture -------------------- */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.game.dash { grid-template-columns: 1fr; gap: 16px; }
+@container (min-width: 520px) { .game.dash { grid-template-columns: 1fr; gap: 18px; } }
+.dash-pic { position: relative; border-radius: 12px; overflow: hidden; border: 3px solid rgb(255 255 255 / .16); box-shadow: 0 18px 44px rgb(0 0 0 / .45); background: #1d0f33; }
+.dash-img { display: block; width: 100%; height: auto; aspect-ratio: 1920 / 1200; cursor: zoom-in; }
+.dash-img:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.dash-over button { position: absolute; padding: 0; margin: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+.dash-over button:hover { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--c) 70%, transparent); }
+.dash-over button:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.dash-chips { display: none; flex-wrap: wrap; gap: 6px; }
+.dash-chips .chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #111; }
+/* on a narrow column the list in the picture is too small to tap: the games come as a row below it */
+@container (max-width: 559px) { .dash-over { display: none; } .dash-chips { display: flex; } }
+.game-steps.dash-steps { margin: 0; }
+@container (min-width: 560px) { .game-steps.dash-steps { grid-template-columns: repeat(3, 1fr); } }
+.dash-steps button { align-items: flex-start; height: 100%; }
+.dash-step { display: grid; gap: 2px; }
+.dash-step b { color: var(--strong); font-weight: 700; }
+.dash-step span { font-size: 14px; line-height: 1.4; }
+.shot.is-dash .shot__pane img { width: 1100px; max-width: none; }
