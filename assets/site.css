@@ -206,8 +206,12 @@ a:hover { text-decoration-thickness: 2px; }
 .theme-switch[data-mode="light"] .ti-light, .theme-switch[data-mode="dark"] .ti-dark { display: block; }
 
 /* --- article layout: the story, and the kit beside it on wide screens ------------------------- */
-.layout { max-width: var(--page); margin: 0 auto; padding: 4px var(--gutter) 72px; display: grid; gap: 24px; }
-.story { min-width: 0; background: var(--sheet-bg); border: 1px solid var(--sheet-line); border-radius: var(--radius); padding: var(--sheet-pad); }
+.layout { max-width: var(--page); margin: 0 auto; padding: 4px var(--gutter) 72px; display: grid; gap: 24px;
+  /* one column, as wide as with the kit closed on a wide screen: the same edges at 1000 px as at 1280 */
+  grid-template-columns: minmax(0, 900px); justify-content: center; }
+/* the reading width, measured once on the article in its body font, so the smaller end block stops at the text's edge */
+@property --measure { syntax: '<length>'; inherits: true; initial-value: 0px; }
+.story { --measure: 68ch; min-width: 0; background: var(--sheet-bg); border: 1px solid var(--sheet-line); border-radius: var(--radius); padding: var(--sheet-pad); }
 .kit { min-width: 0; }
 @media (min-width: 1100px) {
   .layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; padding-top: 12px; }
@@ -233,7 +237,7 @@ a:hover { text-decoration-thickness: 2px; }
 .also p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
 .also-label { color: var(--muted); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 .also a { font-weight: 600; }
-.story-foot { max-width: 68ch; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); font: 400 15px/1.55 var(--f-ui); }
+.story-foot { max-width: 68ch; max-width: var(--measure); margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); font: 400 15px/1.55 var(--f-ui); }
 .also-end { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 0; color: var(--text); }
 .also-end > span:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--muted); }
 .also-end a { font-weight: 600; }
@@ -289,7 +293,7 @@ details.alt p { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; backgro
 details.alt p.lbl { padding: 0; background: none; margin: 10px 0 -4px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
 
 /* --- the article text ------------------------------------------------------------------------ */
-.prose { max-width: 68ch; }
+.prose { max-width: 68ch; max-width: var(--measure); }
 .prose > * + * { margin-top: 0; }
 .prose p { margin: 0 0 1.05em; }
 /* no single word left alone on the last line of a paragraph or list item */
@@ -608,7 +612,7 @@ html.has-box { overflow: hidden; }
 .game-steps button[aria-current] { color: var(--strong); border-color: color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 18%, transparent); }
 .game-steps .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--f-ui); background: rgb(255 255 255 / .1); color: var(--strong); }
 .game-steps button[aria-current] .n { background: var(--c); color: #111; }
-.prose a.game-play { align-self: flex-start; display: inline-flex; padding: 11px 18px; border-radius: 999px; background: var(--c); color: #111; font: 700 15px/1 var(--f-ui); text-decoration: none; }
+.prose a.game-play { align-self: flex-start; display: inline-block; padding: 11px 18px; border-radius: 999px; background: var(--c); color: #111; font: 700 15px/1 var(--f-ui); text-decoration: none; }
 .prose a.game-play:hover { filter: brightness(1.1); }
 .game-host { margin: 8px 0 0; font: 400 13px/1.4 var(--f-ui); color: var(--muted); }
 @container (min-width: 520px) { .game { grid-template-columns: 230px 1fr; gap: 30px; padding: 26px 30px; } .game-phone { width: 230px; margin: 0; } }

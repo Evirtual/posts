@@ -86,9 +86,9 @@
       "project": "https://css3dlab.edgarasneverdauskas.com",
       "images": [
         {
-          "file": "css-3d-lab.jpg",
+          "file": "css-3d-lab-cover.png",
           "label": "CSS 3D Lab",
-          "alt": "CSS 3D Lab: 3D on the web, no WebGL required."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the story, the title \"Learn 3D on the web by playing with it\" and the line \"168 live models, built with Claude.\" On the right, a screenshot of the live gallery: the headline \"3D on the web, no WebGL required.\", counts of 168 effects, 120 in pure CSS and 48 with JavaScript, a see-through cube, the search and filter bar, and the first model cards: a black hole, a globe with flight routes and a fish tank."
         }
       ],
       "text": {
@@ -107,9 +107,9 @@
       "project": "https://jarvis.edgarasneverdauskas.com",
       "images": [
         {
-          "file": "jarvis.jpg",
+          "file": "jarvis-cover.png",
           "label": "JARVIS",
-          "alt": "J.A.R.V.I.S., a console that talks back."
+          "alt": "Dark-teal-to-orange cover. On the left, the J.A.R.V.I.S. ring logo, the line 10–14 September 2026 · 39 hours, the title \"Five days building J.A.R.V.I.S.\" and the line \"One person, two Claude models and 132 commits: what it took, what broke, and who did what.\" On the right, a screenshot of the console: question cards about Lisbon in October, espresso grinders, auroras and trip planning, each with a short answer, and the glowing ring at the bottom."
         }
       ],
       "text": {
@@ -130,7 +130,7 @@
         {
           "file": "arcade-week.png",
           "label": "Cover",
-          "alt": "Dark cover with the title Seven games in a week and four phone screens from the games."
+          "alt": "Violet-to-pink cover with the title Seven games in a week and four phone screens from the games."
         }
       ],
       "text": {
@@ -324,7 +324,7 @@
         {
           "file": "timeline.png",
           "label": "Cover",
-          "alt": "Near-black cover with faint quarter lines. On the left, the Timeline mark, four coloured bars against one axis, and the title \"Who shipped what, and when\", above the line \"The AI race on one axis, built with Claude and counted from the logs.\" On the right, a screenshot of the live site: the heading \"The AI race\", the switch to AGI Watch, and the race grid: eight organisations as rows, each quarter a column of event cards from 2024 into 2025, such as GPT-4o, Claude 3.5 Sonnet and GPT-5."
+          "alt": "Deep blue to teal cover. On the left, the Timeline mark, four coloured bars against one axis, and the title \"Who shipped what, and when\", above the line \"The AI race on one axis, built with Claude and counted from the logs.\" On the right, a screenshot of the live site: the heading \"The AI race\", the switch to AGI Watch, and the race grid: eight organisations as rows, each quarter a column of event cards from 2024 into 2025, such as GPT-4o, Claude 3.5 Sonnet and GPT-5."
         }
       ],
       "text": {
@@ -345,7 +345,7 @@
         {
           "file": "agi-watch.png",
           "label": "Cover",
-          "alt": "Near-black cover. On the left, the Timeline mark, four coloured bars against one axis, above the title \"AGI Watch: are we getting there?\" and the line \"Seventy-six years of a field promising the same destination, built with Claude and checked with Codex.\" On the right, a screenshot of the live page: the AGI Watch heading, three elapsed-time counters, a bar chart of entries per half-decade from 1950 that rises at the right edge, and OpenAI's five-level ladder with a marker."
+          "alt": "Violet-to-orange cover. On the left, the Timeline mark, four coloured bars against one axis, above the title \"AGI Watch: are we getting there?\" and the line \"Seventy-six years of a field promising the same destination, built with Claude and checked with Codex.\" On the right, a screenshot of the live page: the AGI Watch heading, three elapsed-time counters, a bar chart of entries per half-decade from 1950 that rises at the right edge, and OpenAI's five-level ladder with a marker."
         }
       ],
       "text": {
@@ -366,7 +366,7 @@
         {
           "file": "ampuno.png",
           "label": "Cover",
-          "alt": "Near-black cover. On the left, the Ampuno logo, a teal lightning bolt, and the title \"28 minutes to build, eight weeks to draw the cars\", above the line \"Find and compare 231 electric cars. Built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live ampuno.com homepage: the headline \"Find and compare the electric car that fits you.\", a search field, and a white illustrated car with the day's featured model."
+          "alt": "Teal-to-green cover. On the left, the Ampuno logo, a teal lightning bolt, and the title \"28 minutes to build, eight weeks to draw the cars\", above the line \"Find and compare 231 electric cars. Built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live ampuno.com homepage: the headline \"Find and compare the electric car that fits you.\", a search field, and a white illustrated car with the day's featured model."
         }
       ],
       "text": {
@@ -387,7 +387,7 @@
         {
           "file": "bitcoin-analytics.png",
           "label": "Cover",
-          "alt": "Near-black cover. On the left, the orange Bitcoin mark and the title \"An hour to start, months to trust\", above the line \"Bitcoin Analytics, built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live dashboard with no wallet connected: the asset tabs, a market mood gauge, price, momentum and return cards, and the Bitcoin price and volume charts for one week."
+          "alt": "Orange-to-crimson cover. On the left, the orange Bitcoin mark and the title \"An hour to start, months to trust\", above the line \"Bitcoin Analytics, built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live dashboard with no wallet connected: the asset tabs, a market mood gauge, price, momentum and return cards, and the Bitcoin price and volume charts for one week."
         }
       ],
       "text": {
@@ -408,7 +408,7 @@
         {
           "file": "social-blockchain-network.png",
           "label": "Cover",
-          "alt": "Dark navy cover. On the left, the Social Blockchain Network mark, two linked nodes in blue and teal, and the title \"Refactor, don't rebuild\", above the line \"A social network on three testnets, and 39 pull requests in two days with Claude.\" On the right, a screenshot of the live feed with no wallet connected: the header with a Connect button, cards explaining that posts are NFTs, the three supported testnets, and the first posts."
+          "alt": "Deep blue to teal cover. On the left, the Social Blockchain Network mark, two linked nodes in blue and teal, and the title \"Refactor, don't rebuild\", above the line \"A social network on three testnets, and 39 pull requests in two days with Claude.\" On the right, a screenshot of the live feed with no wallet connected: the header with a Connect button, cards explaining that posts are NFTs, the three supported testnets, and the first posts."
         }
       ],
       "text": {
@@ -429,7 +429,7 @@
         {
           "file": "atunicorn.png",
           "label": "Cover",
-          "alt": "Light grey cover with soft rainbow glows in the corners. On the left, the @unicorn logo, a white unicorn leaping over a rainbow, and the title \"An old app, a new stack\", above the line \"@unicorn since 2021, rebuilt in 2026 with Codex and Claude.\" On the right, a screenshot of the live About page: the unicorn avatar, the line \"A place to express your uniqueness\", and \"Developed using Next.js, React, TypeScript, Tailwind, Firebase\"."
+          "alt": "Magenta-to-violet cover. On the left, the @unicorn logo, a white unicorn leaping over a rainbow, and the title \"An old app, a new stack\", above the line \"@unicorn since 2021, rebuilt in 2026 with Codex and Claude.\" On the right, a screenshot of the live feed: the search field, Login and About beside the unicorn avatar, and a grid of picture posts, among them two cats asleep on a wooden deck, a palm tree and a bicycle held up against the sky."
         }
       ],
       "text": {
@@ -450,7 +450,7 @@
         {
           "file": "self-aware-writing.png",
           "label": "Cover",
-          "alt": "Dark cover. On the left, the book-and-eye logo and the title \"A book that knows you're reading it\", above the line \"ChatGPT, Codex and Claude, counted from the logs.\" On the right, a screenshot of selfawarewriting.com: a sidebar lists Chapters One to Four, with Chapter Five locked, beside the opening page of Chapter One, \"You Are Here\"."
+          "alt": "Brown-to-amber cover. On the left, the book-and-eye logo and the title \"A book that knows you're reading it\", above the line \"ChatGPT, Codex and Claude, counted from the logs.\" On the right, a screenshot of selfawarewriting.com: a sidebar lists Chapters One to Four, with Chapter Five locked, beside the opening page of Chapter One, \"You Are Here\"."
         }
       ],
       "text": {
@@ -471,7 +471,7 @@
         {
           "file": "portfolio.png",
           "label": "Cover",
-          "alt": "Dark wide cover. On the left, the EN. logo with its teal square, the kicker \"edgarasneverdauskas.com · the story\", and the title \"My portfolio, rebuilt to tell the truth\" above the line \"A 2021 photo site became a portfolio and a CV generated from the same facts. 55 commits, 52 of them by Claude, counted from the logs.\" On the right, a screenshot of the live home page in its dark theme: the name Edgaras Neverdauskas, the title Product Engineer, three buttons, and the edge of a dotted globe."
+          "alt": "Teal-to-green cover. On the left, the EN. logo with its teal square, the kicker \"edgarasneverdauskas.com · the story\", and the title \"My portfolio, rebuilt to tell the truth\" above the line \"A 2021 photo site became a portfolio and a CV generated from the same facts. 55 commits, 52 of them by Claude, counted from the logs.\" On the right, a screenshot of the live home page in its dark theme: the name Edgaras Neverdauskas, the title Product Engineer, three buttons, and the edge of a dotted globe."
         }
       ],
       "text": {
@@ -492,7 +492,7 @@
         {
           "file": "css-3d-lab-shapes.png",
           "label": "Cover",
-          "alt": "Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · Shapes & solids, the title “Every solid in CSS is made of paper” and the line “30 shapes, and the tricks that keep flat elements from vanishing edge-on.” On the right, four tiles: a gold coin turned almost edge-on, a puzzle cube mid-twist, a torus built from blue and teal circles, and two meshing gears, violet and teal."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · Shapes & solids, the title “Every solid in CSS is made of paper” and the line “30 shapes, and the tricks that keep flat elements from vanishing edge-on.” On the right, four tiles: a gold coin turned almost edge-on, a puzzle cube mid-twist, a torus built from blue and teal circles, and two meshing gears, violet and teal."
         }
       ],
       "text": {
@@ -513,7 +513,7 @@
         {
           "file": "css-3d-lab-ledger.png",
           "label": "Cover",
-          "alt": "Dark cover with a dotted grid. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the Ledger, and the title “Every 3D model checked before it goes public”, above the line “Eleven automated checks, then my own eyes.” On the right, a screenshot of the ledger: a synthwave strip counting each check across the 143 models, and below it the list of models, each with its row of ticks and its status, Approved or To check."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the Ledger, and the title “Every 3D model checked before it goes public”, above the line “Eleven automated checks, then my own eyes.” On the right, a screenshot of the ledger: a synthwave strip counting each check across the 143 models, and below it the list of models, each with its row of ticks and its status, Approved or To check."
         }
       ],
       "text": {
@@ -534,7 +534,7 @@
         {
           "file": "css-3d-lab-export.png",
           "label": "Cover",
-          "alt": "Dark cover. On the left, the CSS 3D Lab cube, the label CSS 3D Lab · The export, the title “Ten free minutes a day” and the line “How far they go: making 3D exports work on Cloudflare’s free tier.” On the right, a card titled The same ten minutes, one free day, with two bars. Before: three wide pink blocks fill the bar, about 3 pictures a day at about 3 minutes each. After: about a hundred thin teal slices fill it, 100+ pictures a day at 2–6 seconds each. Underneath: $0, by design."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab cube, the label CSS 3D Lab · The export, the title “Ten free minutes a day” and the line “How far they go: making 3D exports work on Cloudflare’s free tier.” On the right, a card titled The same ten minutes, one free day, with two bars. Before: three wide pink blocks fill the bar, about 3 pictures a day at about 3 minutes each. After: about a hundred thin teal slices fill it, 100+ pictures a day at 2–6 seconds each. Underneath: $0, by design."
         }
       ],
       "text": {
@@ -555,7 +555,7 @@
         {
           "file": "css-3d-lab-reddit.png",
           "label": "Cover",
-          "alt": "Dark cover with a dotted grid. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab cube logo, the label CSS 3D Lab · the thread, and the title “When my CSS experiment became an AI experiment”. On the right, a panel summing up the r/css post: removed by the moderators, 19.6k views, 65 upvotes, 91 shares, 31 comments; the replies “What on earth is the point of this?” and “…screams made with AI”; questions about models, tokens and cost; and a poll, 46% against AI-assisted content."
         }
       ],
       "text": {
