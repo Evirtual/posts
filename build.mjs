@@ -213,7 +213,7 @@ function card(post) {
         <p class="sub">${esc(p.summary)}</p>
         <p class="meta">${pictures(p)} · ${ORDER.length} platforms · <time datetime="${p.added}" title="${p.refined ? 'When it was refined' : ARTICLE_DATES[p.id] ? 'When its article was added to Articles' : 'When it was added here'}">${dayLabel(p.added)}</time>${p.refined ? ' <small class="word" data-word="refined">refined</small>' : ''}</p>
         <p class="links"><a href="${attr(p.id)}/">Open the post <span aria-hidden="true">→</span></a></p>
-        <p class="elsewhere"><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true"> ↗</span></a></p>
+        <p class="elsewhere"><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true">&nbsp;↗</span></a></p>
       </div>
     </article>`;
 }
@@ -331,7 +331,7 @@ function storyPart(p, i) {
       <p class="dek" id="${p.P}story-dek">${esc(p.summary)}</p>
       <p class="byline"><span>Edgaras Neverdauskas</span><span>${pictures(p)}</span><span>${ORDER.length} platforms</span></p>
       <nav class="also" aria-label="${p.current ? "This post's project" : "This version's project"}">
-        <p><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true"> ↗</span></a></p>
+        <p><span class="also-label">Project</span><a href="${attr(p.project)}" rel="noopener">${esc(hostOf(p.project))}<span aria-hidden="true">&nbsp;↗</span></a></p>
       </nav>
     </header>
     ${figure(p, p.images[0], 0)}
@@ -430,6 +430,17 @@ POSTS.forEach((post, i) => {
 });
 
 const counts = POSTS.flatMap((post) => editionsOf(post).map((p) => `${p.id}/${post.refined ? ' ' + p.sub : ''} (${themeOf(p)} theme): ` + ORDER.map((k) => `${PLATFORMS[k].name} ${p.text[k].length}/${PLATFORMS[k].limit}`).join(', ')));
+for (const f of ['index.html', ...POSTS.map((q) => `${q.id}/index.html`)]) { const h = fs.readFileSync(f, 'utf8'); const k = keepLastPair(h).replace(/(<header class="index-head">[\s\S]*?<p class="kicker">[^<]*)<span class="nw">([^<]*)<\/span>/, '$1$2'); if (k !== h) fs.writeFileSync(f, k); }
+
+// No word alone on the last line of a paragraph or list item: the last two words are held together
+// (also across a hyphen, which text-wrap: pretty does not prevent). Web addresses and long pairs are left free.
+// Text in scripts, pre and textarea is not touched; running it twice changes nothing.
+// (The list header's kicker lays out as inline-flex, so the pass takes its span back out there.)
+function keepLastPair(html) {
+  return html.split(/(<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>|<textarea[\s\S]*?<\/textarea>)/).map((part, i) => i % 2 ? part
+    : part.replace(/(\s)([^\s<>]+) ([^\s<>]+)((?:<\/(?:em|strong|b|i|a)>)*<\/(?:p|li)>)/g, (m, sp, a, b, end) => (a + b).length > 28 || /[/@]|\.com|https?:/.test(a + b) ? m : `${sp}<span class="nw">${a} ${b}</span>${end}`)).join('');
+}
+
 console.log(`Built index.html and ${POSTS.length} post pages, styled with ${fs.existsSync(articlesAssets) ? 'the Articles assets, freshly copied' : 'the committed copy of the Articles assets'}\n  ` + counts.join('\n  '));
 
 // --- fresh assets: every page asks for site.css and site.js by a hash of their contents, so a
