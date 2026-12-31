@@ -169,7 +169,9 @@ function addedDates(repo, pattern) {
 const ARTICLE_DATES = addedDates(path.join('..', 'articles'), 'docs/*/index.html');
 const OWN_DATES = addedDates('.', '*/index.html');
 const TODAY = new Date().toISOString().slice(0, 10);
-for (const [i, p] of POSTS.entries()) { p.added = p.refined?.date || ARTICLE_DATES[p.id] || OWN_DATES[p.id] || TODAY; p.order = i; }
+// posts from the same day stand in the order their articles stand on Articles' list, so both lists agree
+const ARTICLE_RANK = (() => { try { return [...fs.readFileSync(path.join('..', 'articles', 'docs', 'index.html'), 'utf8').matchAll(/<article class="card" data-accent="([^"]+)"/g)].map((m) => m[1]); } catch { return []; } })();
+for (const [i, p] of POSTS.entries()) { p.added = p.refined?.date || ARTICLE_DATES[p.id] || OWN_DATES[p.id] || TODAY; const r = ARTICLE_RANK.indexOf(p.id); p.order = r < 0 ? 1000 + i : r; }
 
 // --- dated versions -------------------------------------------------------------------------------
 /* A post with "refined" has two versions, as its article: the refined one first and open, then the
