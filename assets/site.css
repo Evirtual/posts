@@ -654,6 +654,11 @@ html.has-box { overflow: hidden; }
 :root[data-kit] .kit-box > summary::after { display: none; }
 @media (min-width: 1100px) {
   :root[data-kit="closed"] .layout { grid-template-columns: minmax(0, 900px); justify-content: center; }
+  /* a page from an older build: while its kit is folded, the article takes the middle and the folded
+     kit stands above it as one bar, instead of keeping a column of its own */
+  :root:not([data-kit]) .layout:has(> .kit > .kit-box:not([open])) { grid-template-columns: minmax(0, 900px); justify-content: center; }
+  :root:not([data-kit]) .layout:has(> .kit > .kit-box:not([open])) > .kit { grid-column: 1; grid-row: 1; position: static; }
+  :root:not([data-kit]) .layout:has(> .kit > .kit-box:not([open])) > .story { grid-column: 1; grid-row: 2; }
 }
 @media (max-width: 460px) { .kit-switch span { display: none; } .kit-switch { width: 34px; padding: 0; justify-content: center; } }
 
@@ -787,13 +792,14 @@ html.has-box { overflow: hidden; }
    Two share the width; more than fit scroll sideways inside the bar, faded only on a side where more
    follows (site: data-more on the list). Without scripts every version shows, one under the other. */
 .dates { margin: 0 0 14px; }
-.dates ol { display: flex; gap: 4px; margin: 0; padding: 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.dates ol { display: flex; gap: clamp(2px, 0.8vw, 4px); margin: 0; padding: 4px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .dates ol::-webkit-scrollbar { display: none; }
 .prose .dates li, .dates li { flex: 1 0 auto; margin: 0; padding: 0; }
 .dates li::before { content: none; }
-.dates a { display: flex; justify-content: center; align-items: baseline; gap: 7px; white-space: nowrap; padding: 10px 16px; border-radius: 10px; text-decoration: none; color: var(--muted); font: 500 15px/1.3 var(--f-ui); }
+/* a little smaller on a narrow phone, so two dates share the bar without scrolling */
+.dates a { display: flex; justify-content: center; align-items: baseline; gap: clamp(4px, 1.2vw, 7px); white-space: nowrap; padding: 10px clamp(6px, 2vw, 16px); border-radius: 10px; text-decoration: none; color: var(--muted); font: 500 clamp(13px, 3.4vw, 15px)/1.3 var(--f-ui); }
 .dates a b { font-weight: 600; }
-.dates a small { font: 600 13.5px/1 var(--f-ui); }
+.dates a small { font: 600 clamp(11.5px, 3vw, 13.5px)/1 var(--f-ui); }
 .dates a:hover { color: var(--strong); }
 /* inside the bar, so the bar's edge never cuts it */
 .dates a:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }

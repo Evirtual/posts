@@ -63,9 +63,16 @@
   if (kitSwitch && kit) {
     const sync = () => { const open = root.dataset.kit === 'open'; kitSwitch.setAttribute('aria-expanded', String(open)); kit.open = open; };
     sync();
+    // the reader keeps their place: on a wide screen the text gets narrower or wider, so the first
+    // thing at the top of the screen is put back where it was
+    const atTop = () => { const head = document.querySelector('.site-head')?.offsetHeight ?? 0; const s = document.getElementById('story'); if (!s) return null;
+      const el = [...s.querySelectorAll('p, li, h2, h3, figure, table, pre')].find((e) => e.getBoundingClientRect().bottom > head + 4);
+      return el && { el, y: el.getBoundingClientRect().top }; };
     kitSwitch.addEventListener('click', () => {
+      const was = matchMedia('(min-width: 1100px)').matches && atTop();
       root.dataset.kit = root.dataset.kit === 'open' ? 'closed' : 'open';
       sync();
+      if (was) scrollBy(0, was.el.getBoundingClientRect().top - was.y);
       if (root.dataset.kit === 'open' && !matchMedia('(min-width: 1100px)').matches) document.getElementById('kit-aside').scrollIntoView({ block: 'start' });
     });
   } else if (kit) kit.open = false; // a page from an older build: its kit folds closed too
