@@ -801,9 +801,12 @@ html.has-box { overflow: hidden; }
 .prose .dates li, .dates li { flex: 1 0 auto; margin: 0; padding: 0; }
 .dates li::before { content: none; }
 /* a little smaller on a narrow phone, so two dates share the bar without scrolling */
-.dates a { display: flex; justify-content: center; align-items: baseline; gap: clamp(4px, 1.2vw, 7px); white-space: nowrap; padding: 10px clamp(6px, 2vw, 16px); border-radius: 10px; text-decoration: none; color: var(--muted); font: 500 clamp(13px, 3.4vw, 15px)/1.3 var(--f-ui); }
+.dates a { display: flex; justify-content: center; align-items: center; gap: clamp(5px, 1.5vw, 12px); white-space: nowrap; padding: 8px clamp(4px, 1.2vw, 16px); border-radius: 10px; text-decoration: none; color: var(--muted); font: 500 clamp(13px, 3.4vw, 15px)/1.3 var(--f-ui); }
 .dates a b { font-weight: 600; }
-.dates a small { font: 600 clamp(11.5px, 3vw, 13.5px)/1 var(--f-ui); }
+/* the word in a frame of its own colour, beside the date (chosen 31 December); capitals from here, the HTML stays as written */
+.dates a small { padding: 4px clamp(6px, 1.9vw, 11px); border: 1.5px solid currentColor; border-radius: 99px; background: color-mix(in srgb, currentColor 14%, transparent); font: 800 clamp(10.5px, 2.8vw, 12.5px)/1.2 var(--f-ui); letter-spacing: .06em; text-transform: uppercase; }
+/* narrow phones: the word under the date, so both versions stay in view */
+@media (max-width: 374px) { .dates a { flex-direction: column; gap: 5px; } }
 .dates a:hover { color: var(--strong); }
 /* inside the bar, so the bar's edge never cuts it */
 .dates a:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
