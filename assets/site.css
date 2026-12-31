@@ -619,6 +619,8 @@ html.has-box { overflow: hidden; }
 :root[data-theme="light"] .game-steps button, :root[data-theme="light"] .game-steps .n { background: rgb(0 0 0 / .05); }
 .prose .game-shots, .prose .game-steps { padding: 0; margin-left: 0; margin-right: 0; }
 .prose .game-about { margin: 0 0 14px; font: 400 16px/1.5 var(--f-ui); color: var(--text); }
+/* which version of the game the pictures show, and when they were taken */
+.prose .game-when { margin: -8px 0 14px; font: 400 13px/1.45 var(--f-ui); color: var(--muted); }
 .game-host a { color: var(--strong); }
 .prose .game-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font: 600 15px/1.4 var(--f-ui); }
 .prose .game-links a { color: var(--strong); text-decoration-color: var(--c); text-underline-offset: 3px; }
