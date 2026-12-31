@@ -205,7 +205,7 @@
     if (img.classList.contains('dash-img') && innerWidth < 1000) {
       // a whole desktop screen on a phone: open it at a size its text can be read at, to look around in
       box.classList.add('is-full', 'is-dash');
-      box.querySelector('.shot__hint').textContent = 'Swipe to look around · tap the picture to see it whole · ✕ closes';
+      box.querySelector('.shot__hint').textContent = 'Swipe to look around · tap to see it whole';
     }
     document.body.appendChild(box);
     document.documentElement.classList.add('has-box');
