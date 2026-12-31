@@ -88,7 +88,7 @@
         {
           "file": "css-3d-lab-cover.png",
           "label": "CSS 3D Lab",
-          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the story, the title \"Learn 3D on the web by playing with it\" and the line \"168 live models, built with Claude.\" On the right, a screenshot of the live gallery: the headline \"3D on the web, no WebGL required.\", counts of 168 effects, 120 in pure CSS and 48 with JavaScript, a see-through cube, the search and filter bar, and the first model cards: a black hole, a globe with flight routes and a fish tank."
+          "alt": "Violet-to-pink cover. On the left, the CSS 3D Lab glass cube logo, the label CSS 3D Lab · the story, the title \"Learn 3D on the web by playing with it\" and the line \"168 live models, built with Claude.\" On the right, a screenshot of the live gallery, a dark page: the headline \"3D on the web, no WebGL required.\", counts of 168 effects, 120 in pure CSS and 48 with JavaScript, a see-through cube, the search and filter bar, and the first cards: a black hole, a globe and a fish tank."
         }
       ],
       "text": {
@@ -326,10 +326,10 @@
         }
       ],
       "text": {
-        "kofi": "An escape game built three times.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good. Now its puzzle boxes turn in 3D, and tools move as they would in your hand.\n\nPlay: lilaclantern.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-lilac-lantern\n\nFree play only. A coffee keeps the domains up.",
-        "facebook": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good. Now its puzzle boxes turn in 3D, and tools move as they would in your hand.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/",
-        "instagram": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good. Now its puzzle boxes turn in 3D, and tools move as they would in your hand.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#escapegame #puzzle #webgames #claudecode",
-        "linkedin": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good. Now its puzzle boxes turn in 3D, and tools move as they would in your hand.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/"
+        "kofi": "An escape game built three times.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay: lilaclantern.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-lilac-lantern\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/",
+        "instagram": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#escapegame #puzzle #webgames #claudecode",
+        "linkedin": "An escape game built three times.\n\nLilac Lantern: escape game, one of seven free browser games Claude Code built in a week while I directed and played.\n\nThe first version was a casino you escaped by winning. The rework was worse, so it started over from a mockup lit by a lantern. Then test tools played every level with real finger taps and found two ways to get stuck for good.\n\nPlay it free: https://lilaclantern.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-lilac-lantern/"
       },
       "refined": {
         "date": "2026-12-31",
@@ -348,7 +348,7 @@
       "kicker": "Arcade · Match-three",
       "accent": "index",
       "title": "Pebble Tide",
-      "summary": "A match-three from a tide pool to space: 56 stops, and a guardian at the end of every place.",
+      "summary": "A match-three in a tide pool, with guardians and a gate to space.",
       "project": "https://pebbletide.edgarasneverdauskas.com",
       "images": [
         {
@@ -358,10 +358,10 @@
         }
       ],
       "text": {
-        "kofi": "A match-three in a tide pool, and a lag I could feel.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians to beat and, my idea, a gate to space behind the last one. Now it has 56 stops in eight places. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay: pebbletide.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-pebble-tide\n\nFree play only. A coffee keeps the domains up.",
-        "facebook": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians to beat and, my idea, a gate to space behind the last one. Now it has 56 stops in eight places. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/",
-        "instagram": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians to beat and, my idea, a gate to space behind the last one. Now it has 56 stops in eight places. Its stutter on my Pixel 6 started the speed work on every game.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#match3 #puzzle #webgames #claudecode",
-        "linkedin": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians to beat and, my idea, a gate to space behind the last one. Now it has 56 stops in eight places. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/"
+        "kofi": "A match-three in a tide pool, and a lag I could feel.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay: pebbletide.edgarasneverdauskas.com\nThe story: articles.edgarasneverdauskas.com/arcade-pebble-tide\n\nFree play only. A coffee keeps the domains up.",
+        "facebook": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/",
+        "instagram": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nFree to play, no real money. Link in bio: the arcade.\n\n#match3 #puzzle #webgames #claudecode",
+        "linkedin": "A match-three in a tide pool, and a lag I could feel.\n\nPebble Tide: match-three, one of seven free browser games Claude Code built in a week while I directed and played.\n\nFifty-four minutes after I asked, there were twenty levels. Within the day it had guardians and, my idea, a gate to space behind the last one. Its stutter on my Pixel 6 started the speed work on every game.\n\nPlay it free: https://pebbletide.edgarasneverdauskas.com\nThe story, with a tour of the screens: https://articles.edgarasneverdauskas.com/arcade-pebble-tide/"
       },
       "refined": {
         "date": "2026-12-31",
@@ -412,7 +412,7 @@
         {
           "file": "timeline.png",
           "label": "Cover",
-          "alt": "Deep blue to teal cover. On the left, the Timeline mark, four coloured bars against one axis, and the title \"Who shipped what, and when\", above the line \"The AI race on one axis, built with Claude and counted from the logs.\" On the right, a screenshot of the live site: the heading \"The AI race\", the switch to AGI Watch, and the race grid: eight organisations as rows, each quarter a column of event cards from 2024 into 2025, such as GPT-4o, Claude 3.5 Sonnet and GPT-5."
+          "alt": "Deep blue to teal cover. On the left, the Timeline mark, four coloured bars against one axis, and the title \"Who shipped what, and when\", above the line \"The AI race on one axis, built with Claude and counted from the logs.\" On the right, a screenshot of the live site, a light page: the heading \"The AI race\", the switch to AGI Watch, 52 events, and the race grid from 2025 into 2026, with OpenAI, Anthropic, Google DeepMind and more as rows and cards such as GPT-5, Claude 4 and Gemini 3 Pro."
         }
       ],
       "text": {
@@ -433,7 +433,7 @@
         {
           "file": "agi-watch.png",
           "label": "Cover",
-          "alt": "Violet-to-orange cover. On the left, the Timeline mark, four coloured bars against one axis, above the title \"AGI Watch: are we getting there?\" and the line \"Seventy-six years of a field promising the same destination, built with Claude and checked with Codex.\" On the right, a screenshot of the live page: the AGI Watch heading, three elapsed-time counters, a bar chart of entries per half-decade from 1950 that rises at the right edge, and OpenAI's five-level ladder with a marker."
+          "alt": "Violet-to-orange cover. On the left, the Timeline mark, above the title \"AGI Watch: are we getting there?\" and the line \"Seventy-six years of a field promising the same destination, built with Claude and checked with Codex.\" On the right, the live page, light: 21 entries; counters of 70.5 years since Dartmouth, 4.1 since ChatGPT and 119 days since OpenAI said \"the AGI era\"; entries per half-decade since 1950, rising at the right; and OpenAI's five-level ladder, marked at Agents."
         }
       ],
       "text": {
@@ -454,7 +454,7 @@
         {
           "file": "ampuno.png",
           "label": "Cover",
-          "alt": "Teal-to-green cover. On the left, the Ampuno logo, a teal lightning bolt, and the title \"28 minutes to build, eight weeks to draw the cars\", above the line \"Find and compare 231 electric cars. Built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live ampuno.com homepage: the headline \"Find and compare the electric car that fits you.\", a search field, and a white illustrated car with the day's featured model."
+          "alt": "Teal-to-green cover. On the left, the Ampuno logo, a teal lightning bolt, and the title \"28 minutes to build, eight weeks to draw the cars\", above the line \"Find and compare 231 electric cars. Built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live ampuno.com homepage, a dark page: the headline \"Find and compare the electric car that fits you.\", 231 models and 1,105 variants, a search field, and a white illustrated car."
         }
       ],
       "text": {
@@ -475,7 +475,7 @@
         {
           "file": "bitcoin-analytics.png",
           "label": "Cover",
-          "alt": "Orange-to-crimson cover. On the left, the orange Bitcoin mark and the title \"An hour to start, months to trust\", above the line \"Bitcoin Analytics, built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live dashboard with no wallet connected: the asset tabs, a market mood gauge, price, momentum and return cards, and the Bitcoin price and volume charts for one week."
+          "alt": "Orange-to-crimson cover. On the left, the orange Bitcoin mark and the title \"An hour to start, months to trust\", above the line \"Bitcoin Analytics, built with Codex and Claude, counted from the logs.\" On the right, a screenshot of the live dashboard, a dark page: the asset tabs, a market mood gauge at 19, Deep Freeze, the Bitcoin price at $51,154.7, momentum and return cards, and the price and volume charts for the week from 25 to 31 December."
         }
       ],
       "text": {
@@ -496,7 +496,7 @@
         {
           "file": "social-blockchain-network.png",
           "label": "Cover",
-          "alt": "Deep blue to teal cover. On the left, the Social Blockchain Network mark, two linked nodes in blue and teal, and the title \"Refactor, don't rebuild\", above the line \"A social network on three testnets, and 39 pull requests in two days with Claude.\" On the right, a screenshot of the live feed with no wallet connected: the header with a Connect button, cards explaining that posts are NFTs, the three supported testnets, and the first posts."
+          "alt": "Deep blue to teal cover. On the left, the Social Blockchain Network mark, two linked nodes in blue and teal, and the title \"Refactor, don't rebuild\", above the line \"A social network on three testnets, and 39 pull requests in two days with Claude.\" On the right, a screenshot of the live feed, a light page, with no wallet connected: the header with a Connect button, cards explaining that posts are NFTs, the three supported testnets, and the first posts."
         }
       ],
       "text": {
@@ -538,7 +538,7 @@
         {
           "file": "self-aware-writing.png",
           "label": "Cover",
-          "alt": "Brown-to-amber cover. On the left, the book-and-eye logo and the title \"A book that knows you're reading it\", above the line \"ChatGPT, Codex and Claude, counted from the logs.\" On the right, a screenshot of selfawarewriting.com: a sidebar lists Chapters One to Four, with Chapter Five locked, beside the opening page of Chapter One, \"You Are Here\"."
+          "alt": "Brown-to-amber cover. On the left, the book-and-eye logo and the title \"A book that knows you're reading it\", above the line \"ChatGPT, Codex and Claude, counted from the logs.\" On the right, a screenshot of selfawarewriting.com: a dark sidebar lists Chapters One to Four, with Chapter Five locked, beside the opening page of Chapter One, \"You Are Here\", on a light page."
         }
       ],
       "text": {
@@ -559,7 +559,7 @@
         {
           "file": "portfolio.png",
           "label": "Cover",
-          "alt": "Teal-to-green cover. On the left, the EN. logo with its teal square, the kicker \"edgarasneverdauskas.com · the story\", and the title \"My portfolio, rebuilt to tell the truth\" above the line \"A 2021 photo site became a portfolio and a CV generated from the same facts. 55 commits, 52 of them by Claude, counted from the logs.\" On the right, a screenshot of the live home page in its dark theme: the name Edgaras Neverdauskas, the title Product Engineer, three buttons, and the edge of a dotted globe."
+          "alt": "Teal-to-green cover. On the left, the EN. logo with its teal square, the kicker \"edgarasneverdauskas.com · the story\", and the title \"My portfolio, rebuilt to tell the truth\" above the line \"A 2021 photo site became a portfolio and a CV generated from the same facts. 55 commits, 52 of them by Claude, counted from the logs.\" On the right, a screenshot of the live home page, light theme: the name Edgaras Neverdauskas, the title Product Engineer, three buttons, and the edge of a dotted globe."
         }
       ],
       "text": {
